@@ -12,11 +12,13 @@ O plano detalhado e os critérios de saída estão em [IMPLEMENTATION_MASTERPLAN
 - [x] Runner Pose Landmarker v0.16.3 condicionado ao pacote e símbolo
 - [x] Instalador de cena para conectar runner e sessão
 - [ ] Executar testes de detector e mapper no Unity Editor
+- [x] Primeira tela mobile funcional gerada por script e ferramenta Editor para montar cena
 - [ ] Consolidar projeto Unity completo e reproduzível
 
 ## MVP 1 — aplicativo e câmera
 - [ ] Estrutura completa do projeto Unity e cenas funcionais
-- [ ] Interface de treino com feedback não obstrutivo
+- [x] Primeira interface de treino: preview, status, timer, base e controles de sessão
+- [ ] Interface final de treino com feedback não obstrutivo
 - [ ] Navegação mobile, onboarding e perfil local
 - [ ] Permissões, preview, orientação e ciclo de vida da câmera
 - [ ] Calibração frontal e lateral guiada
