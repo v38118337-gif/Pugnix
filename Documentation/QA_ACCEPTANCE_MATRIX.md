@@ -4,7 +4,7 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 
 | Área | Cenário | Critério | Estado |
 |---|---|---|---|
-| Projeto | Abrir Unity limpo | Sem pacotes/scripts/cenas ausentes | NOT RUN |
+| Projeto | Abrir Unity limpo | Unity 6.3 LTS 6000.3.25f1 importa sem erros | NOT RUN |
 | Cena | STRIKON → Setup Training Scene | Cena salva e adicionada ao Build Settings | NOT RUN |
 | UI | Base | Ortodoxa/southpaw selecionáveis; alternância explícita | NOT RUN |
 | UI | Sessão | Start/stop, timer e status atualizam | NOT RUN |
@@ -48,7 +48,8 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 ## Testes automatizados escritos
 
 - `PunchMotionDetectorTests.cs`: ciclo extensão/retorno, baixa confiança, timestamps duplicados/fora de ordem, gap longo e ausência de retorno. Todos NOT RUN.
-- `MediaPipePoseMapperTests.cs`: mapeamento anatômico, timestamp em milissegundos, confidence, landmarks ausentes e preservação de lateralidade. Todos NOT RUN.
+- `MediaPipePoseMapperTests.cs`: mapeamento anatômico, timestamp em milissegundos, confidence, landmarks ausentes, coordenadas não finitas, clamp e preservação de lateralidade. Todos NOT RUN.
+- `BoxingStanceRulesTests.cs`: mão dianteira/traseira em orthodox/southpaw, alternância e base não configurada. Todos NOT RUN.
 
 ## Evidência mínima
 
