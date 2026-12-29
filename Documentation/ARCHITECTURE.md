@@ -39,7 +39,7 @@ Antes de liberar pontuação:
 
 ## Ciclo de sessão
 
-O controlador inicia o preview e, quando o provedor implementa `IManagedPoseSource`, inicia a inferência com a mesma `WebCamTexture`. Ao encerrar a sessão, para primeiro o provedor e depois a câmera. Trocar provedor durante uma sessão encerra o anterior e inicia o novo. Falhas do provedor não devem ser interpretadas como ausência de golpes: a UI deve exibir estado de inferência indisponível.
+O controlador inicia o preview e, quando o provedor implementa `IManagedPoseSource`, inicia a inferência com a mesma `WebCamTexture` e informa se a câmera selecionada é frontal. O provedor emite frames de pose ou um frame nulo explícito quando perde o corpo; a apresentação pode mostrar o estado de tracking perdido. Ao encerrar a sessão, para primeiro o provedor e depois a câmera. Trocar provedor durante uma sessão encerra o anterior e inicia o novo. Falhas do provedor não devem ser interpretadas como ausência de golpes: a UI deve exibir estado de inferência indisponível.
 
 ## Integração MediaPipe
 
