@@ -120,6 +120,7 @@ namespace STRIKON.MediaPipe
                             imageProcessingOptions,
                             ref result);
 
+                        bool emittedPose = false;
                         if (detected &&
                             result.poseLandmarks != null &&
                             result.poseLandmarks.Count > 0)
@@ -140,8 +141,12 @@ namespace STRIKON.MediaPipe
                                 }
 
                                 PoseResultReceived?.Invoke(timestampMilliseconds, samples);
+                                emittedPose = true;
                             }
                         }
+
+                        if (!emittedPose)
+                            PoseResultReceived?.Invoke(timestampMilliseconds, null);
                     }
                 }
                 catch (Exception exception)
