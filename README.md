@@ -24,7 +24,7 @@ O núcleo contém contrato de pose, preview de câmera, controle de sessão, pip
 
 O questionário adaptativo configura objetivos, adaptações, coach, visualizações, bateria de avaliação e plano de treino. O atleta revisa seu perfil antes dos testes. A referência física é motivacional, não previsão ou promessa corporal. Consulte [Onboarding e personalização](Documentation/ONBOARDING_AND_PERSONALIZATION.md).
 
-## Integração MediaPipe
+## STRIKON LIFE\n\nO produto evoluirá para saúde esportiva e saúde integral, com educação alimentar geral, diário de hábitos, sono, hidratação e recuperação. Prescrição nutricional individualizada e recursos clínicos não fazem parte do MVP. A integração com profissionais ficará para fase posterior, sem dispensar revisão qualificada antes do lançamento. Consulte [STRIKON LIFE — escopo, limites profissionais e arquitetura](Documentation/STRIKON_LIFE.md).\n\n## Integração MediaPipe
 
 A decisão, configuração e validação estão em [Documentação da integração MediaPipe](Documentation/MEDIAPIPE_INTEGRATION.md). Versão pinada: homuler MediaPipeUnityPlugin v0.16.3. Após importar o pacote completo, adicionar o símbolo STRIKON_MEDIAPIPE_PLUGIN, atribuir o modelo no Inspector e conectar os componentes de cena descritos no guia.
 
