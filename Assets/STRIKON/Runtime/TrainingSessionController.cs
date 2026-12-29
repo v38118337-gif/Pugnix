@@ -79,6 +79,8 @@ namespace STRIKON
 
         private IEnumerator StartCameraAndSession()
         {
+            // Ensure StartCoroutine assigns startupRoutine before this routine can finish.
+            yield return null;
             StatusChanged?.Invoke("Solicitando permissão da câmera...");
             yield return cameraController.StartCamera();
 
