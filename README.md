@@ -4,7 +4,7 @@ Aplicativo multiplataforma de treinamento de boxe com análise corporal por câm
 
 ## Estado atual
 
-O núcleo contém contrato de pose, preview de câmera, controle de sessão, detector temporal experimental, mapper dos 33 landmarks MediaPipe, adapter e runner concreto condicionado à importação do plugin. O runner já usa a API Tasks do homuler v0.16.3 em modo VIDEO/CPU e consome uma textura da câmera. **Ainda não foi compilado nem executado**, pois o pacote nativo, o modelo e o ambiente Unity não estão no repositório/sessão. O projeto Unity completo, UI e builds móveis também permanecem pendentes.
+O núcleo contém contrato de pose, preview de câmera, controle de sessão, detector temporal experimental, mapper dos 33 landmarks MediaPipe, adapter e runner concreto condicionado à importação do plugin. O runner já usa a API Tasks do homuler v0.16.3 em modo VIDEO/CPU e consome uma textura da câmera. **Ainda não foi compilado nem executado**, pois o pacote nativo, o modelo e o ambiente Unity não estão no repositório/sessão. A primeira tela mobile e um utilitário de criação de cena também foram adicionados. O projeto Unity completo, compilação e builds móveis ainda permanecem pendentes.
 
 **Não conte golpes nem atribua notas técnicas sem inferência real validada.** A heurística atual é experimental e não substitui avaliação de treinador.
 
@@ -26,7 +26,8 @@ A decisão, configuração e validação estão em [Documentação da integraç�
 1. Leia [CLAUDE.md](CLAUDE.md) para as regras permanentes do agente.
 2. Leia o [Plano mestre de implementação](Documentation/IMPLEMENTATION_MASTERPLAN.md).
 3. Siga [Documentação da integração MediaPipe](Documentation/MEDIAPIPE_INTEGRATION.md).
-4. Use a [Matriz de QA](Documentation/QA_ACCEPTANCE_MATRIX.md) para registrar somente testes realmente executados.
+4. No Unity, use **STRIKON → Setup Training Scene** para gerar a primeira cena de treino; instruções em [MOBILE_SCENE_SETUP.md](Documentation/MOBILE_SCENE_SETUP.md).
+5. Use a [Matriz de QA](Documentation/QA_ACCEPTANCE_MATRIX.md) para registrar somente testes realmente executados.
 5. Siga as regras de [privacidade e limites de medição](Documentation/PRIVACY_AND_MEASUREMENT.md).
 
 ## Começar
