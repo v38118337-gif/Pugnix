@@ -213,3 +213,16 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Atualizado `README.md` com as regras e link para a especificação. Commit: `d8609eb809fa223c51ae2e8235c77981ce33d0fa`.
 - Testes: nenhuma execução Unity nesta etapa; alterações são documentação. Unity EditMode/PlayMode, builds Android/iOS e testes em aparelho continuam NOT RUN conforme estado anterior.
 - Próxima ação exata: implementar os modelos de domínio versionados (`AthleteProfile`, `GoalProfile`, `SafetyAdaptationProfile`, `CoachPersonaProfile`, `AthleteVisualProfile`) e o `OnboardingOrchestrator`; adicionar testes para lógica condicional e derivação do plano antes de construir as telas.
+
+
+## Sessão adicional — 2026-12-29 — STRIKON LIFE e limites profissionais
+- Estado: DECISÃO DE PRODUTO APROVADA; documentação arquitetural publicada. Implementação funcional ainda pendente.
+- Decisões do usuário: alcance `both` (saúde esportiva + expansão para saúde integral); alimentação `both` (educação alimentar geral + planos individualizados profissionais em fase posterior); integração com profissionais `later` (fora do MVP).
+- Criado `Documentation/STRIKON_LIFE.md`: escopo, limites entre bem-estar e atos profissionais, Anvisa/SaMD, LGPD, módulos, governança de IA, integração profissional futura e critérios de aceitação.
+- Atualizados arquitetura, decisões, privacidade e README.
+- Diretriz legal: fundador/desenvolvedor não precisa ser nutricionista ou médico para criar o app; não pode oferecer atos profissionais regulamentados como se estivesse habilitado. Prescrição dietética/dietoterapia e assistência nutricional individual exigem nutricionista habilitado. Atividades profissionais de Educação Física exigem análise conforme Lei 9.696/1998.
+- Diretriz regulatória: manter MVP no escopo real de bem-estar; não diagnosticar, tratar, reabilitar, fazer triagem clínica ou recomendar exercícios terapêuticos a partir de dor. Funções com finalidade médica podem ser SaMD e exigem enquadramento/regularização antes do lançamento.
+- LGPD: dados de saúde são sensíveis; local-first, minimização, finalidade clara, segurança, direitos do titular e consentimento quando aplicável.
+- Integração de profissionais no app permanece futura; conteúdos e programas de exercício ainda precisam de revisão qualificada antes do lançamento público.
+- Testes/builds Unity: sem alteração nesta sessão; estados permanecem NOT RUN conforme evidências anteriores.
+- Próxima ação: implementar modelos de domínio de bem-estar e consentimento, separados do núcleo de treino; depois revisar a matriz de QA e os fluxos de onboarding. Antes de publicar, obter revisão jurídica/regulatória e validação profissional do escopo e conteúdos.
