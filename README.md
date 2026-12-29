@@ -4,34 +4,43 @@ Aplicativo multiplataforma de treinamento de boxe com treinador 3D e análise co
 
 ## Estado atual
 
-Este repositório começa com o scaffold do MVP. O primeiro incremento entrega os contratos de pose, um detector experimental de jab, ciclo de sessão e testes unitários. A integração real de pose (MediaPipe), avatar 3D, feedback técnico validado e builds móveis ainda são etapas seguintes.
+Este repositório contém a fundação inicial do MVP: contratos de pose, detector experimental de jab, controle de sessão, preview de câmera e testes unitários básicos. A integração real de pose, o aplicativo Unity completo, a interface final, o treinador 3D e builds móveis ainda precisam ser implementados e validados.
 
-**Não conte golpes nem atribua notas técnicas sem um provedor de pose conectado.** A heurística incluída é experimental e não substitui avaliação de um treinador.
+**Não conte golpes nem atribua notas técnicas sem um provedor de pose real conectado e validado.** A heurística atual é experimental e não substitui avaliação de treinador.
 
-## Stack
+## Decisões do produto
 
-- Unity 6 LTS / C#
-- Captura de câmera inicial: Unity WebCamTexture
-- Visão computacional planejada: MediaPipe Pose Landmarker atrás de `IPoseSource`
-- Persistência local planejada: SQLite
-- Android e iOS desde o início
+- Android e iOS.
+- Unity 6 LTS / C# (a versão exata deve ser fixada após verificação do ambiente).
+- Câmera frontal como fluxo principal; avaliação lateral complementar com reposicionamento do mesmo celular.
+- Suporte a ortodoxa, southpaw e switch.
+- Processamento local por padrão; sem upload ou persistência de vídeo bruto sem consentimento.
+- O celular é a plataforma básica. Kinect, luvas, roupas e sensores externos ficam fora do MVP.
+
+## Como continuar o desenvolvimento
+
+1. Leia [CLAUDE.md](CLAUDE.md) para as regras permanentes do agente.
+2. Leia o [Plano mestre de implementação](Documentation/IMPLEMENTATION_MASTERPLAN.md).
+3. Copie o [Prompt mestre para Claude Code](Documentation/CLAUDE_CODE_EXECUTION_PROMPT.md) para executar o trabalho de ponta a ponta.
+4. Use a [Matriz de QA](Documentation/QA_ACCEPTANCE_MATRIX.md) para registrar somente testes realmente executados.
+5. Siga as regras de [privacidade e limites de medição](Documentation/PRIVACY_AND_MEASUREMENT.md).
 
 ## Começar
 
-1. Instale Unity Hub e uma versão Unity 6 LTS.
-2. Crie/abra um projeto Unity 3D e copie `Assets/STRIKON` e `Packages/manifest.json`.
-3. Adicione o pacote Unity Test Framework.
-4. Configure a descrição de uso da câmera em Player Settings para iOS e revise as permissões Android.
-5. Execute em dispositivo real; o Editor pode não ter câmera disponível.
+O repositório ainda precisa ser consolidado como um projeto Unity completo. Não presuma que basta abrir a pasta atual no Unity. Consulte a documentação e registre a versão exata do Editor, pacotes, cenas e configurações após a auditoria.
 
-A compilação iOS exige macOS e Xcode. Android requer Android Build Support.
+A compilação iOS exige macOS e Xcode. Android requer Android Build Support e SDK/NDK compatíveis.
 
 ## Documentação
 
 - [Arquitetura](Documentation/ARCHITECTURE.md)
 - [Roadmap](Documentation/ROADMAP.md)
 - [Decisões](Documentation/DECISIONS.md)
+- [Plano mestre](Documentation/IMPLEMENTATION_MASTERPLAN.md)
+- [Prompt de execução Claude Code](Documentation/CLAUDE_CODE_EXECUTION_PROMPT.md)
+- [Matriz de QA](Documentation/QA_ACCEPTANCE_MATRIX.md)
+- [Privacidade e limites de medição](Documentation/PRIVACY_AND_MEASUREMENT.md)
 
-## Privacidade e segurança
+## Segurança e privacidade
 
-Vídeo deve ser processado localmente por padrão. Não enviar nem armazenar vídeo sem consentimento explícito. Os treinos devem priorizar técnica, aquecimento e segurança; o app não substitui supervisão profissional.
+Vídeo deve ser processado localmente por padrão. Não enviar nem armazenar vídeo sem consentimento explícito. O aplicativo não substitui supervisão profissional e não deve fazer diagnósticos médicos nem afirmar medições que a câmera não consegue sustentar.
