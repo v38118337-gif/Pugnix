@@ -6,7 +6,7 @@
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
 - Branch de trabalho: main.
-- Último commit de implementação/documentação anterior a esta correção: 9bcee7e53e613dcb2690189b9814a2a7ede6c7d5. Esta atualização corrige apenas a referência histórica; não altera código. Último commit de código antes da auditoria: 88c5345ceee0bc70bb6be96c9b455e6a298f2761.
+- Último commit de implementação: `8306ab0fbedc7c59bef169f858bc737a01d1c453` — corrige o estado do runner quando a inicialização falha e emite evento de pose indisponível ao interromper uma sessão ativa. Unity/MediaPipe ainda não compilados ou testados em aparelho. Último commit de código antes da auditoria: 88c5345ceee0bc70bb6be96c9b455e6a298f2761.
 - Fase atual: primeira cena e UI mobile preparadas; integração MediaPipe codificada; compilação e validação no Unity/aparelho pendentes.
 - Situação: mapper de 33 pontos, adapter, runner concreto condicionado ao plugin, installer, tela de treino e ferramenta Editor de criação da cena publicados. Inferência real ainda não foi compilada nem executada; não há APK validado.
 
@@ -172,3 +172,10 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Nenhum erro de compilação pode ser confirmado ou descartado por esta auditoria textual. EditMode, PlayMode, Android, iOS e teste físico permanecem NOT RUN.
 - Decisão: não implementar overlay de esqueleto ainda. Sem validação de rotação/espelhamento entre preview e landmarks, um overlay poderia parecer correto em uma orientação e ficar anatomicamente desalinhado em outra.
 - Próxima ação exata: abrir no Unity 6000.3.25f1, importar o pacote prebuilt v0.16.3 completo, ativar `STRIKON_MEDIAPIPE_PLUGIN`, gerar a cena e executar primeiro o sample oficial Pose Landmarker; então compilar o STRIKON e registrar erros reais antes de adicionar overlay.
+
+
+## Correção do ciclo de vida MediaPipe — 29/12/2026
+- `MediaPipePoseRunner.Start`: se a inicialização falhar após alocar recursos, `running` e `processingRoutine` são redefinidos antes da liberação.
+- `MediaPipePoseRunner.Stop`: quando uma sessão estava ativa, emite `PoseResultReceived(timestamp, null)` antes de liberar os recursos; isso permite que a camada de pose invalide o frame anterior em vez de manter dados obsoletos.
+- Commit: `8306ab0fbedc7c59bef169f858bc737a01d1c453`.
+- Validação: inspeção do diff e da sequência de estados. Testes EditMode, compilação da assembly MediaPipe e teste físico continuam NOT RUN porque o pacote prebuilt/modelo não estão no repositório e não há Unity runner nesta sessão.

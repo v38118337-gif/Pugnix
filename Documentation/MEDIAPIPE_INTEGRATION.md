@@ -76,3 +76,10 @@ Frames são processados localmente em memória. Não persistir nem enviar vídeo
 - Sample Pose Landmarker oficial: NOT RUN.
 - Android build e teste em aparelho: NOT RUN.
 - iOS/Xcode: NOT RUN; requer macOS/Xcode.
+
+
+## Atualização de ciclo de vida — 29/12/2026
+- Falha durante `Start` agora redefine `running` e `processingRoutine` antes de liberar recursos, evitando que `IsRunning` permaneça verdadeiro após inicialização incompleta.
+- `Stop` em sessão ativa emite resultado nulo antes de liberar o landmarker/textura, permitindo invalidar o último frame no consumidor.
+- Commit: `8306ab0fbedc7c59bef169f858bc737a01d1c453`.
+- Ainda não validado por compilação Unity, EditMode ou dispositivo; a integração depende da importação do MediaPipeUnityPlugin v0.16.3 e do modelo Pose Landmarker.
