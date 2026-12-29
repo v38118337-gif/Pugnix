@@ -38,3 +38,15 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 - Comando executado e resultado completo.
 - Logs ou captura sem dados pessoais.
 - Limitações observadas.
+
+
+## Detector temporal experimental — casos automatizados escritos
+Os testes abaixo foram adicionados em `Assets/STRIKON/Tests/PunchMotionDetectorTests.cs`. Todos permanecem **NOT RUN** até execução real no Unity Test Runner.
+
+| Caso | Critério | Estado |
+|---|---|---|
+| Extensão e retorno | Um ciclo válido emite um candidato | NOT RUN |
+| Confiança baixa | Landmark abaixo do limiar interrompe o ciclo | NOT RUN |
+| Timestamp repetido/fora de ordem | Não emite candidato usando sequência inválida | NOT RUN |
+| Gap longo | Não conecta extensão e retorno separados por perda de tracking | NOT RUN |
+| Sem retorno | Extensão isolada não conta como golpe | NOT RUN |
