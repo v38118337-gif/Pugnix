@@ -10,9 +10,9 @@
 
 ## Objetivo do STRIKON LIFE
 
-Ampliar o STRIKON de treinamento esportivo para uma plataforma de hábitos saudáveis e bem-estar, sem assumir funções clínicas indevidas.
+O STRIKON é, прежде de tudo, uma plataforma de bem-estar. Treinamento esportivo é uma das ferramentas disponíveis, não o propósito superior do produto. A prioridade é ajudar pessoas a construir hábitos sustentáveis, cuidar do corpo e da mente, melhorar a qualidade de vida e encontrar uma relação saudável com movimento, alimentação, descanso e autocuidado — sem assumir funções clínicas indevidas.
 
-A evolução será gradual:
+A experiência deve ser útil mesmo para quem não pratica boxe, não busca hipertrofia e não tem objetivo estético. Objetivos de bem-estar podem incluir mais disposição, mobilidade, equilíbrio, coordenação, sono regular, alimentação mais consciente, hidratação, redução do sedentarismo, saúde social e consistência. Nenhuma dessas metas deve ser subordinada a ranking, aparência física ou competição.\n\nA evolução será gradual:
 1. Núcleo esportivo: treino, carga, pausas, recuperação percebida, sono, hidratação e educação de hábitos.
 2. Saúde integral de bem-estar: educação alimentar, diário de refeições, receitas gerais, organização de compras, bem-estar e histórico voluntário.
 3. Serviços profissionais: integração futura com nutricionistas, médicos e profissionais de Educação Física, com credenciais verificadas, escopo de atuação, consentimento e responsabilidade claramente definidos.
@@ -138,3 +138,15 @@ A fase profissional será posterior ao MVP. Quando iniciada:
 - Perguntas e Respostas SaMD — Anvisa (consultar versão vigente): https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-publica-nova-versao-de-perguntas-e-respostas-sobre-software-como-dispositivo-medico
 
 > Esta especificação é uma diretriz de produto e engenharia, não um parecer jurídico. O enquadramento final depende das funções implementadas, alegações, operação e modelo de negócio.
+
+
+## Princípio central de produto — bem-estar primeiro
+
+- O sucesso do STRIKON é medido pela capacidade de apoiar bem-estar sustentável e autonomia do usuário, não por volume de treino, calorias gastas, peso perdido ou tempo de uso.
+- O app deve atender usuários com objetivos não esportivos e oferecer caminhos de baixo impacto, mobilidade, pausas, educação e hábitos, sem exigir boxe.
+- A gamificação nunca recompensa excesso de treino, privação de sono, restrição alimentar, desidratação, dor ignorada ou metas estéticas extremas.
+- O descanso e a escolha de não treinar são comportamentos válidos; o sistema não aplica culpa, punição ou perda de progresso por pausas justificadas.
+- Alimentação é tratada com neutralidade e respeito cultural/econômico; sem moralizar alimentos, constranger o corpo ou estimular restrição.
+- Bem-estar mental significa apoio a hábitos e autorrelato, não diagnóstico, psicoterapia ou tratamento de transtornos.
+- Segurança, acessibilidade, privacidade, transparência e autonomia prevalecem sobre engajamento e retenção.
+- Explorar toda funcionalidade compatível com o escopo de bem-estar e a legislação aplicável. Se uma ideia exigir habilitação, supervisão profissional ou regularização sanitária, manter fora do MVP até cumprir os requisitos.
