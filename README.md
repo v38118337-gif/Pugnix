@@ -32,7 +32,7 @@ A decisão, configuração e validação estão em [Documentação da integraç�
 
 ## Começar
 
-A primeira cena pode ser gerada pelo menu **STRIKON → Setup Training Scene** dentro do Unity. Consulte [MOBILE_SCENE_SETUP.md](Documentation/MOBILE_SCENE_SETUP.md). O repositório ainda precisa ser consolidado como um projeto Unity completo. Não presuma que basta abrir a pasta atual no Unity. A compilação iOS exige macOS e Xcode. Android requer Android Build Support e SDK/NDK compatíveis.
+O projeto está fixado em Unity 6.3 LTS 6000.3.25f1. Consulte [UNITY_ENVIRONMENT.md](Documentation/UNITY_ENVIRONMENT.md) para módulos e abertura. A primeira cena pode ser gerada pelo menu **STRIKON → Setup Training Scene** dentro do Unity; consulte [MOBILE_SCENE_SETUP.md](Documentation/MOBILE_SCENE_SETUP.md). O restante das configurações de plataforma e a primeira compilação ainda precisam ser validados. Não presuma que basta abrir a pasta atual no Unity. A compilação iOS exige macOS e Xcode. Android requer Android Build Support e SDK/NDK compatíveis.
 
 ## Documentação
 
@@ -40,6 +40,8 @@ A primeira cena pode ser gerada pelo menu **STRIKON → Setup Training Scene** d
 - [Roadmap](Documentation/ROADMAP.md)
 - [Decisões](Documentation/DECISIONS.md)
 - [Plano mestre](Documentation/IMPLEMENTATION_MASTERPLAN.md)
+- [Ambiente Unity](Documentation/UNITY_ENVIRONMENT.md)
+- [Setup da primeira cena mobile](Documentation/MOBILE_SCENE_SETUP.md)
 - [Integração MediaPipe](Documentation/MEDIAPIPE_INTEGRATION.md)
 - [Matriz de QA](Documentation/QA_ACCEPTANCE_MATRIX.md)
 - [Privacidade e limites de medição](Documentation/PRIVACY_AND_MEASUREMENT.md)
