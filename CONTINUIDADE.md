@@ -6,7 +6,7 @@
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
 - Branch de trabalho: main.
-- Último commit confirmado antes desta auditoria: 88c5345ceee0bc70bb6be96c9b455e6a298f2761 (branch main).
+- Último HEAD confirmado após a auditoria: 4a3d69b90499bba29c9e0e91734e8db5b36e71c2 (branch main; atualização deste arquivo). Último commit de código antes da auditoria: 88c5345ceee0bc70bb6be96c9b455e6a298f2761.
 - Fase atual: primeira cena e UI mobile preparadas; integração MediaPipe codificada; compilação e validação no Unity/aparelho pendentes.
 - Situação: mapper de 33 pontos, adapter, runner concreto condicionado ao plugin, installer, tela de treino e ferramenta Editor de criação da cena publicados. Inferência real ainda não foi compilada nem executada; não há APK validado.
 
@@ -165,7 +165,7 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 
 ## Continuação — auditoria estática de integração (2026-12-29)
 - Estado: IN PROGRESS; revisão de código remoto concluída, execução Unity ainda BLOCKED.
-- HEAD confirmado na branch `main` antes desta atualização: `88c5345ceee0bc70bb6be96c9b455e6a298f2761`.
+- HEAD de código confirmado antes da atualização documental: `88c5345ceee0bc70bb6be96c9b455e6a298f2761`; atualização deste registro publicada em `4a3d69b90499bba29c9e0e91734e8db5b36e71c2`.
 - Arquivos revisados nesta passagem: `MediaPipePoseRunner.cs`, `MediaPipePoseSource.cs`, `TrainingSessionController.cs`, `STRIKONMobileUI.cs`, `STRIKONSceneSetupWindow.cs`, `CameraPreviewController.cs`, `PoseFrame.cs`, `MediaPipePoseMapper.cs`, `MediaPipePoseSourceInstaller.cs`, os três asmdefs relevantes, `Packages/manifest.json`, guia MediaPipe e matriz QA.
 - Verificações estáticas: assinatura de inicialização gerenciada propaga a informação de câmera frontal; source faz subscribe/unsubscribe do runner; sessão inicia/paralisa câmera e source gerenciado; mapper conserva a identidade anatômica dos 33 landmarks; installer conecta o runner ao controlador depois do Start da UI; cena é criada pelo menu Editor.
 - Limitações confirmadas: `Packages/manifest.json` só declara Test Framework e uGUI; o pacote MediaPipe e o modelo não estão presentes no repositório. A assembly `STRIKON.MediaPipe` só compila quando o pacote e o símbolo `STRIKON_MEDIAPIPE_PLUGIN` estiverem disponíveis. A cena ainda não existe no Git até ser gerada no Unity Editor.
