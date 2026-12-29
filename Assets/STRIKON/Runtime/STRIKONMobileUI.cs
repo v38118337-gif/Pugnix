@@ -43,6 +43,7 @@ namespace STRIKON
             session.SessionChanged += Refresh;
             session.StatusChanged += SetStatus;
             session.JabHandDetected += OnJabDetected;
+            SetStatus(session.CurrentStatus);
             Refresh();
         }
 
