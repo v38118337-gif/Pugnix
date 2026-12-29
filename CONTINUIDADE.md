@@ -87,3 +87,20 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Builds Android/iOS e teste em aparelho: NOT RUN.
 - Limitação principal: detector usa ângulo 2D; não existe provedor real de pose conectado, cenas Unity, UI ou build instalável.
 - Próxima ação exata: abrir o projeto em ambiente Unity, rodar EditMode tests e corrigir erros; depois consolidar cenas/UI e integrar MediaPipe com validação de licença/suporte.
+
+
+## Sessão adicional — 2026-12-29 — Preparação da integração MediaPipe
+- Estado: IN PROGRESS; runner nativo ainda BLOCKED.
+- Auditoria: conferidos contratos `PoseFrame/IPoseSource`, `TrainingSessionController`, `CameraPreviewController`, detector temporal, assemblies, manifest, documentação e testes existentes.
+- Pesquisa técnica: release consultado do `homuler/MediaPipeUnityPlugin`; v0.16.3 selecionado como candidato. README do plugin informa Unity >= 2022.3, MediaPipe 0.10.22, Pose Landmarker para Android/iOS, necessidade de pacote prebuilt completo para bibliotecas/modelos e inclusão de `libstdc++_shared.so` no APK Android.
+- Criado `Assets/STRIKON/Runtime/MediaPipePoseMapper.cs`: tabela de 33 índices MediaPipe e conversão para o schema STRIKON; preserva os oito ordinais originais do detector e não espelha a anatomia.
+- Criado `Assets/STRIKON/Runtime/MediaPipePoseSource.cs`: interfaces `IMediaPipePoseRunner` / `IManagedPoseSource` e adapter que converte resultados para `PoseFrame`. O runner concreto dependente do pacote nativo ainda não existe.
+- Criado `Assets/STRIKON/Tests/MediaPipePoseMapperTests.cs`: cinco casos de teste escritos (índices anatômicos, timestamp, confidence, dados inválidos e não espelhamento).
+- Atualizado `PoseFrame.cs` com 33 landmarks, mantendo os primeiros oito índices estáveis.
+- Atualizado `TrainingSessionController.cs` para iniciar/parar provedores gerenciados junto com a câmera e tratar falha de inicialização sem fingir que a pose está disponível.
+- Atualizados `Documentation/MEDIAPIPE_INTEGRATION.md`, arquitetura, README, roadmap e matriz QA.
+- Commits publicados na branch `main`: mapper `7bef7b830d4d081e0a27c409e52f40040f26c26e`; source adapter `470707f129c3057ee75d506c2cafc626c8029632`; testes `05c3904ba11b06a6fda54b7a99ded53540a0a9ec`; guia `d002a404e3578c9a2a20e3e09ec391b0794d0915`; schema `32fe0092da0c2dc654aca3afe94bb179edbc2199`; ciclo de sessão `74f10b7110d4abb7c96c437954cb8da0743ae6ae`; arquitetura `e6da4a652e7450e892266f6514e3c9f883af448d`; README `0a0e5dbaa43cba9d4e7f9f2cfdc1a1aad3b65054`; roadmap `2eb5f06d096ea54019d4f6600994d98b54078cf6`; QA `9df1d2249fe1665225a48d5b7ea9366bb16882e0`.
+- Testes: mapper e detector NOT RUN; nenhum Unity Editor/compilador Unity disponível nesta sessão.
+- Builds Android/iOS e teste em aparelho: NOT RUN.
+- Limitação: o repositório ainda não contém projeto Unity completo, pacote prebuilt MediaPipe, modelo, binários nativos nem implementação concreta de `IMediaPipePoseRunner`. Portanto esta fase entregou schema, mapeamento, adapter e documentação; não inferência real.
+- Próxima ação exata: obter/importar o release v0.16.3 completo em projeto Unity 2022.3+, executar primeiro o sample Pose Landmarker oficial, inspecionar as assinaturas da API Tasks e implementar o runner concreto; em seguida rodar EditMode tests e build Android ARM64.
