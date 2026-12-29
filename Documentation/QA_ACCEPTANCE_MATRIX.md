@@ -8,6 +8,7 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 | Cena | STRIKON → Setup Training Scene | Cena salva e adicionada ao Build Settings | NOT RUN |
 | UI | Base | Ortodoxa/southpaw selecionáveis; alternância explícita | NOT RUN |
 | UI | Sessão | Start/stop, timer e status atualizam | NOT RUN |
+| UI | Reconhecimento | Contadores Jab/Cross/combinações e status de candidato atualizam | NOT RUN |
 | UI | Preview | Textura da câmera exibida sem bloquear controles | NOT RUN |
 | Android | Build ARM64 | APK/AAB compila; MediaPipe release atual requer ARM64 | NOT RUN |
 | Android | 32-bit ARM | Não prometer suporte armeabi-v7a com pacote prebuilt atual | BLOCKED |

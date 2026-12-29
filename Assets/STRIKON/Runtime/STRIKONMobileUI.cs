@@ -42,7 +42,8 @@ namespace STRIKON
             BuildInterface();
             session.SessionChanged += Refresh;
             session.StatusChanged += SetStatus;
-            session.JabHandDetected += OnJabDetected;
+            session.PunchCandidateDetected += OnPunchCandidate;
+            session.CombinationCandidateDetected += OnCombinationDetected;
             session.PoseFrameReceived += OnPoseFrame;
             SetStatus(session.CurrentStatus);
             Refresh();
@@ -112,7 +113,7 @@ namespace STRIKON
             statusText = CreateText(panel.transform, "Status", new Vector2(0.05f, 0.60f), new Vector2(0.95f, 0.78f), 28, TextAnchor.MiddleLeft);
             stanceText = CreateText(panel.transform, "Stance", new Vector2(0.05f, 0.45f), new Vector2(0.55f, 0.61f), 28, TextAnchor.MiddleLeft);
             timerText = CreateText(panel.transform, "Timer", new Vector2(0.58f, 0.45f), new Vector2(0.95f, 0.61f), 28, TextAnchor.MiddleRight);
-            jabText = CreateText(panel.transform, "Jabs", new Vector2(0.05f, 0.31f), new Vector2(0.95f, 0.46f), 28, TextAnchor.MiddleLeft);
+            jabText = CreateText(panel.transform, "Punch Counters", new Vector2(0.05f, 0.31f), new Vector2(0.95f, 0.46f), 22, TextAnchor.MiddleLeft);
 
             var stanceRow = CreatePanel(panel.transform, "Stance Buttons",
                 new Vector2(0.04f, 0.15f), new Vector2(0.96f, 0.30f));
@@ -215,7 +216,8 @@ namespace STRIKON
                     ? "BASE: " + session.ActiveStance
                     : "BASE: NÃO CONFIGURADA";
             if (jabText != null)
-                jabText.text = "MOVIMENTOS CANDIDATOS: " + session.JabCandidates;
+                jabText.text = "JAB: " + session.JabCandidates + "   CROSS: " + session.CrossCandidates +
+                    "   COMBOS: " + session.CombinationCandidates;
             if (startButton != null)
                 startButton.interactable = !session.IsActive && !session.IsStarting && session.HasConfiguredStance;
             if (stopButton != null)
@@ -230,9 +232,18 @@ namespace STRIKON
                 statusText.text = message;
         }
 
-        private void OnJabDetected(HandSide hand)
+        private void OnPunchCandidate(PunchType type, HandSide hand, double timestampSeconds)
         {
-            SetStatus("Movimento candidato detectado: mão " + hand + ". Ainda não é uma avaliação técnica.");
+            string label = type == PunchType.Jab ? "Jab" : "Cross";
+            SetStatus(label + " candidato detectado pela mão " + hand +
+                ". Movimento experimental; não confirma impacto ou técnica.");
+        }
+
+        private void OnCombinationDetected(PunchCombination combination, double timestampSeconds)
+        {
+            string label = combination == PunchCombination.JabCross ? "Jab-Cross" : "Cross-Jab";
+            SetStatus("Combinação candidata: " + label +
+                ". A sequência não confirma contato ou execução correta.");
         }
 
         private void OnPoseFrame(PoseFrame frame)
@@ -253,7 +264,8 @@ namespace STRIKON
             if (session == null) return;
             session.SessionChanged -= Refresh;
             session.StatusChanged -= SetStatus;
-            session.JabHandDetected -= OnJabDetected;
+            session.PunchCandidateDetected -= OnPunchCandidate;
+            session.CombinationCandidateDetected -= OnCombinationDetected;
             session.PoseFrameReceived -= OnPoseFrame;
             session.StopSession();
         }

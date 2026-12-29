@@ -51,3 +51,7 @@ A câmera RGB monocular não fornece diretamente força, potência, impacto, mas
 ## Privacidade
 
 O processamento deve permanecer local por padrão. Vídeo bruto não deve ser enviado ou persistido sem consentimento explícito. Logs e fixtures de QA não devem conter imagens identificáveis sem necessidade e consentimento.
+
+
+## Interface
+O HUD exibe contadores separados de Jab, Cross e combinações. O status usa explicitamente o termo candidato e informa que a heurística não confirma impacto ou técnica. A renderização e legibilidade ainda precisam de teste em aparelho.
