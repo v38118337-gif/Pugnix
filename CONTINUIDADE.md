@@ -6,7 +6,7 @@
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
 - Branch de trabalho: main.
-- Último commit confirmado: d4966058be3af785145cf6d1e61c4326fcf763d8 (branch main).
+- Último commit confirmado: 81d470ad24401c1772bfeeae8529f95182d2ddcb (branch main).
 - Fase atual: primeira cena e UI mobile preparadas; integração MediaPipe codificada; compilação e validação no Unity/aparelho pendentes.
 - Situação: mapper de 33 pontos, adapter, runner concreto condicionado ao plugin, installer, tela de treino e ferramenta Editor de criação da cena publicados. Inferência real ainda não foi compilada nem executada; não há APK validado.
 
@@ -28,6 +28,7 @@
 - [x] Regras de privacidade e limites de medição criadas.
 - [x] Auditoria parcial do núcleo e dos documentos pelo assistente GitHub em 2026-12-29.
 - [ ] Auditoria local completa do projeto e Git status pelo Claude Code.
+- [x] Metadado mínimo do projeto Unity criado e versão de referência fixada em 6000.3.25f1.
 - [ ] Projeto Unity completo e reproduzível.
 - [x] Primeira tela mobile (preview, timer, estado, seleção de base e controles de sessão) e ferramenta Editor para gerar cena.
 - [x] Preferência por câmera frontal e transformação de orientação/espelhamento na apresentação.
@@ -136,3 +137,15 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Verificação estática remota: revisada assinatura de `IManagedPoseSource.Start`, `IMediaPipePoseRunner.Start`, `MediaPipePoseSource`, `TrainingSessionController` e runner; contrato de orientação propagado.
 - Testes, compilação e builds: NOT RUN. Sem Unity Editor e sem aparelho Android/iOS disponíveis nesta sessão.
 - Próxima ação: abrir projeto no Unity 2022.3+, importar pacote completo v0.16.3, definir `STRIKON_MEDIAPIPE_PLUGIN`, gerar cena via menu, selecionar modelo Lite, compilar e executar sample oficial e cena STRIKON; registrar logs e corrigir qualquer erro real.
+
+
+## Continuação — base do projeto Unity e testes adicionais
+- Estado: IN PROGRESS; Unity project metadata, UI e código publicados; compilação ainda NOT RUN.
+- Criado `ProjectSettings/ProjectVersion.txt` com Unity 6.3 LTS 6000.3.25f1. Motivo: LTS atual de referência e compatível com requisito mínimo Unity 2022.3 declarado pelo plugin. Módulos Android Build Support/SDK/NDK/OpenJDK devem ser instalados pelo Unity Hub. iOS requer macOS/Xcode.
+- Criado `Documentation/UNITY_ENVIRONMENT.md` com a versão de referência e instruções de abertura.
+- Criados quatro testes em `Assets/STRIKON/Tests/BoxingStanceRulesTests.cs`: orthodox, southpaw, alternância e estado não configurado.
+- Expandido `MediaPipePoseMapperTests.cs` com rejeição de coordenadas não finitas e clamp de confiança. Todos os testes continuam NOT RUN.
+- Atualizados README, roadmap e matriz QA.
+- Commits: `ProjectVersion.txt` `fb5d1f8cd657514538b1bc31f92c8f846e2b2fbb`; ambiente `9044bfbd598f24b89c1e6770101c71fcff727550`; testes de base `b317762068df930356a49c24aad5530d0919c6a6`; mapper edge tests `0b065e1b8761a320f4c95b2eeb9ce0004cef62bd`; docs `ad138b34011db29d196ab08a8c7a08bc43a86de1`, `93fa51cf74a9975237f419d34c3002fe70c11ea4`, `81d470ad24401c1772bfeeae8529f95182d2ddcb`.
+- Nenhum build, EditMode/PlayMode ou teste em aparelho executado. O repositório ainda depende de importação do pacote prebuilt MediaPipe v0.16.3 e modelo.
+- Próxima ação exata: abrir raiz no Unity 6000.3.25f1, confirmar importação limpa, importar plugin completo, ativar símbolo, gerar cena pelo menu e executar os testes; registrar os primeiros erros do compilador e corrigi-los.
