@@ -67,5 +67,23 @@ namespace STRIKON.Tests
             Assert.AreEqual(source[11].Position.x, frame.Landmarks[(int)BodyLandmark.LeftShoulder].Position.x);
             Assert.AreEqual(source[12].Position.x, frame.Landmarks[(int)BodyLandmark.RightShoulder].Position.x);
         }
+        
+        [Test]
+        public void RejectsNonFiniteLandmarkCoordinates()
+        {
+            MediaPipeLandmarkSample[] source = CreateLandmarks();
+            source[15] = new MediaPipeLandmarkSample(
+                new Vector3(float.NaN, 0.5f, 0f), 0.9f, 0.9f);
+            Assert.IsFalse(MediaPipePoseMapper.TryMap(1000d, source, out _));
+        }
+
+        [Test]
+        public void ClampsConfidenceToNormalizedRange()
+        {
+            MediaPipeLandmarkSample[] source = CreateLandmarks();
+            source[11] = new MediaPipeLandmarkSample(Vector3.zero, 1.5f, 1.2f);
+            Assert.IsTrue(MediaPipePoseMapper.TryMap(1000d, source, out PoseFrame frame));
+            Assert.AreEqual(1f, frame.Landmarks[(int)BodyLandmark.LeftShoulder].Confidence);
+        }
     }
 }
