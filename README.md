@@ -50,3 +50,11 @@ O projeto está fixado em Unity 6.3 LTS 6000.3.25f1. Consulte [UNITY_ENVIRONMENT
 ## Segurança e privacidade
 
 Vídeo deve ser processado localmente por padrão. Não enviar nem armazenar vídeo sem consentimento explícito. O aplicativo não substitui supervisão profissional e não deve fazer diagnósticos médicos nem afirmar medições que a câmera não consegue sustentar.
+
+
+## Cobertura de reconhecimento atual — 29/12/2026
+- `TrainingSessionController` conecta atualmente apenas o detector da mão líder e conta candidatos a jab.
+- `PunchMotionDetector` aceita qualquer mão anatômica, mas a mão traseira/cross e o rastreamento de combinações ainda não estão conectados ao fluxo de sessão.
+- Orthodox e Southpaw são selecionados e alternados manualmente; `Switch` significa alternância manual, não uma terceira base nem detecção automática.
+- A heurística usa ângulo 2D de ombro-cotovelo-punho e ciclo de extensão/retorno. Não mede potência, velocidade real do punho, impacto ou qualidade técnica.
+- O ajuste de ciclo de vida do runner MediaPipe está no commit `8306ab0fbedc7c59bef169f858bc737a01d1c453`; compilação Unity, EditMode e teste físico ainda não foram executados.
