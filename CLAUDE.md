@@ -49,3 +49,13 @@ Build STRIKON Mobile into a real, testable Android and iOS boxing-training appli
 
 ## Autonomous execution
 Continue through the checklist without asking approval for routine decisions. Make reversible decisions and document them. Ask only for genuinely blocking decisions, purchases/accounts/secrets, scope changes, or destructive risks. Do not stop after one phase. If blocked by hardware, credentials, macOS, license, or tools, complete independent work and provide exact external steps.
+
+
+## Mandatory continuity protocol
+- CONTINUIDADE.md is the authoritative handoff log. Read it at the start of every session before making changes.
+- Update it before long or risky tasks, after each meaningful phase, after tests and commits, and before stopping, context compaction, session limits, or suspected interruption.
+- Record the real branch, latest verified commit SHA, working-tree status, current phase, completed and in-progress work, changed files, exact commands/tests and outcomes, blockers, decisions, and one precise next action.
+- Use TODO / IN PROGRESS / BLOCKED / DONE. Never mark DONE without evidence or claim tests passed unless they were run.
+- If interrupted or restarted, do not ask the user what was happening. Read CONTINUIDADE.md, verify Git status and commit, reconcile actual repository state, and resume from the next action.
+- Keep the file synchronized with commits. Explicitly list uncommitted changes. Commit safe work frequently. The continuity file cannot recover local changes that were never saved or committed after hardware failure.
+- Before ending any session, leave a safe, reproducible checkpoint.
