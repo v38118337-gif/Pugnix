@@ -20,3 +20,15 @@
 - Discurso inicial e conversa de encerramento são personalizados pelo perfil; o encerramento pergunta como o atleta se sente e usa apenas métricas observadas/relatadas válidas.
 - Nenhuma resposta ou inferência pode criar diagnóstico médico ou medições que a câmera não sustenta. Dados insuficientes devem ser apresentados como tais.
 - Especificação: Documentation/ONBOARDING_AND_PERSONALIZATION.md.
+
+
+## STRIKON LIFE — decisões aprovadas em 2026-12-29
+- Escopo aprovado: **both** — saúde esportiva e, com expansão gradual, saúde integral.
+- Alimentação aprovada: **both** — educação alimentar geral no produto e planos individualizados profissionais em fase posterior.
+- Integração com médicos, nutricionistas e profissionais de Educação Física: **later** — não construir marketplace, teleconsulta ou painel profissional no MVP.
+- O fundador não precisa ter registro profissional para desenvolver a plataforma; o produto não poderá oferecer como serviço próprio atos profissionais regulamentados sem profissionais habilitados.
+- MVP pode incluir diário alimentar, receitas gerais, educação alimentar, hidratação, sono e hábitos, sem prescrição dietética, dietoterapia ou suplementação individualizada.
+- Conteúdos e programas de exercício precisam de revisão profissional adequada antes do lançamento; integração profissional dentro do app fica para fase posterior.
+- Funções de bem-estar devem permanecer claramente separadas de diagnóstico, tratamento, reabilitação, prevenção clínica e monitoramento médico. Qualquer função potencialmente SaMD exige análise regulatória prévia.
+- Dados de saúde são sensíveis pela LGPD; aplicar minimização, consentimento e controles adequados, local-first, segurança e direitos do titular.
+- Especificação e limites: `Documentation/STRIKON_LIFE.md`.
