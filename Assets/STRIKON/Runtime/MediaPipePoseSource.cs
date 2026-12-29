@@ -9,7 +9,7 @@ namespace STRIKON
     /// </summary>
     public interface IManagedPoseSource : IPoseSource
     {
-        bool Start(WebCamTexture cameraTexture);
+        bool Start(WebCamTexture cameraTexture, bool isFrontFacing);
         void Stop();
     }
 
@@ -43,7 +43,7 @@ namespace STRIKON
             this.runner = runner ?? throw new ArgumentNullException(nameof(runner));
         }
 
-        public bool Start(WebCamTexture cameraTexture)
+        public bool Start(WebCamTexture cameraTexture, bool isFrontFacing)
         {
             if (cameraTexture == null || !cameraTexture.isPlaying)
                 return false;
@@ -52,7 +52,7 @@ namespace STRIKON
             bool started;
             try
             {
-                started = runner.Start(cameraTexture);
+                started = runner.Start(cameraTexture, isFrontFacing);
             }
             catch
             {
