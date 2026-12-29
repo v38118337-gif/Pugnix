@@ -96,6 +96,8 @@ namespace STRIKON
         {
             if (MediaPipePoseMapper.TryMap(timestampMilliseconds, landmarks, out PoseFrame frame))
                 PoseReceived?.Invoke(frame);
+            else
+                PoseReceived?.Invoke(null);
         }
 
         public void Dispose() => Stop();
