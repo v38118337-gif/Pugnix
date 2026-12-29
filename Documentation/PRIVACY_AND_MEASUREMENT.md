@@ -38,3 +38,17 @@
 - Não incentivar golpes máximos, excesso de repetições ou treino com dor.
 - Recomendar interromper o treino diante de dor, tontura, falta de ar incomum ou mal-estar.
 - O app não substitui treinador qualificado ou profissional de saúde.
+
+
+## STRIKON LIFE — dados de saúde e bem-estar
+- Dados referentes à saúde são dados pessoais sensíveis pela LGPD.
+- Coletar apenas o mínimo necessário e explicar finalidade, base legal, retenção e compartilhamento.
+- Usar consentimento específico e destacado quando essa for a base legal aplicável; permitir revogação e respeitar os demais direitos do titular.
+- Manter processamento local por padrão quando viável; criptografar dados em trânsito e em repouso.
+- Separar dados de saúde de marketing, publicidade e analytics; não vender dados de saúde nem usá-los para publicidade comportamental.
+- Permitir acesso, correção, exportação e exclusão nos termos legais.
+- Diário alimentar, sono, hidratação e recuperação são registros de bem-estar, não avaliações clínicas.
+- IA não deve converter sintomas em diagnóstico, recomendar tratamento ou prescrever dieta/suplementos.
+- Não inferir segurança clínica a partir da ausência de alertas.
+- Antes de funções de finalidade médica, fazer análise de enquadramento SaMD conforme RDC Anvisa 657/2022 e regras vigentes.
+- Detalhamento: `Documentation/STRIKON_LIFE.md`.
