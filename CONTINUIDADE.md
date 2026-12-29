@@ -104,3 +104,16 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Builds Android/iOS e teste em aparelho: NOT RUN.
 - Limitação: o repositório ainda não contém projeto Unity completo, pacote prebuilt MediaPipe, modelo, binários nativos nem implementação concreta de `IMediaPipePoseRunner`. Portanto esta fase entregou schema, mapeamento, adapter e documentação; não inferência real.
 - Próxima ação exata: obter/importar o release v0.16.3 completo em projeto Unity 2022.3+, executar primeiro o sample Pose Landmarker oficial, inspecionar as assinaturas da API Tasks e implementar o runner concreto; em seguida rodar EditMode tests e build Android ARM64.
+
+
+## Continuação — runner MediaPipe concreto preparado
+- Estado: IN PROGRESS; integração codificada, compilação e execução ainda BLOCKED pelo ambiente/pacote.
+- Pesquisa adicional no código-fonte tagueado v0.16.3 confirmou as APIs exatas usadas: `PoseLandmarker.CreateFromOptions`, `TryDetectForVideo`, `PoseLandmarkerResult.poseLandmarks`, `NormalizedLandmark.visibility/presence`, `TextureFrame.ReadTextureOnCPU` e `BuildCPUImage`.
+- Criado `Assets/STRIKON/MediaPipe/STRIKON.MediaPipe.asmdef`, separado do runtime e condicionado ao símbolo `STRIKON_MEDIAPIPE_PLUGIN`; referencia `STRIKON.Runtime` e `Mediapipe.Runtime`.
+- Criado `Assets/STRIKON/MediaPipe/MediaPipePoseRunner.cs`: runner CPU em modo VIDEO, usa WebCamTexture recebida do controlador, aplica flip vertical descrito no tutorial do plugin, usa timestamp monotônico, processa até 15 FPS por padrão, lê 33 landmarks e emite resultado na thread principal. Modelo Lite/Full deve ser atribuído como TextAsset no Inspector.
+- Criado `Assets/STRIKON/MediaPipe/MediaPipePoseSourceInstaller.cs`: conecta runner e sessão via Inspector.
+- Atualizados README, roadmap, QA e guia de integração com passos de importação, símbolo de compilação, modelo e limites.
+- Novos commits: assembly `fbde3b155d2626031fa701a021f191311511a6ea`; runner `4ac0575a59d956897c9d86de20fda16de472d821`; installer `8fe6fc0516eba67210b519eaed61799c39754ce7`; throttling `bcc16a443357e25c657e25a7a27dce5cb170a6d8`; guia técnico `8b711e1204710fd4c9aa89c0396ffdefe119093f`; comentário adapter `145603dccb86031ac59024bc7d3ad4cc93cf1df8`; README `88cfe2d7d8f21ffa4a78b1ce4bdb76bd6e46ccb5`; roadmap `43b2a64e8f16ea4dad7ab4756efaa2db344b414e`; QA `638a81d325ceeeb57832b6f81199ec1f4a38883f`.
+- Testes: todos NOT RUN; não existe Unity Editor/compilador disponível nesta sessão.
+- Limites conhecidos do runner atual: CPU síncrono pode afetar FPS/temperatura; 15 FPS é valor inicial e não benchmark; rotação de câmera e espelhamento do sensor ainda precisam validação física. Modelo e pacote binário não estão no repositório. iOS e Android ainda não compilados.
+- Próxima ação exata: importar o pacote v0.16.3 completo em um projeto Unity 2022.3+, ativar `STRIKON_MEDIAPIPE_PLUGIN`, atribuir o modelo Lite no Inspector, compilar a assembly, executar o sample oficial e o runner STRIKON em Android; corrigir erros reais antes de avançar para overlay e calibração.
