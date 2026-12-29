@@ -1,0 +1,40 @@
+# STRIKON Mobile — QA e critérios de aceitação
+
+Marque PASS somente após executar e registrar ambiente, versão e evidência. Use BLOCKED quando faltar ambiente/dispositivo; nunca converta bloqueio em aprovação.
+
+| Área | Cenário | Critério | Estado |
+|---|---|---|---|
+| Projeto | Abrir Unity limpo | Sem pacotes/scripts/cenas ausentes | NOT RUN |
+| Android | Build ARM64 | APK/AAB compila | NOT RUN |
+| iOS | Gerar Xcode | Exportação e build documentados | NOT RUN |
+| Câmera | Permissão concedida | Preview inicia/encerra | NOT RUN |
+| Câmera | Permissão negada | Explica e oferece retry | NOT RUN |
+| Câmera | Background/resume | Libera e recupera recursos | NOT RUN |
+| Câmera | Rotação | Preview e landmarks alinhados | NOT RUN |
+| Espelhamento | Preview espelhado | Anatomia esquerda/direita invariável | NOT RUN |
+| Pose | Corpo inteiro | Inferência real e confiança | NOT RUN |
+| Pose | Oclusão | Métricas inconclusivas | NOT RUN |
+| Base | Orthodox | Jab lead é mão esquerda | NOT RUN |
+| Base | Southpaw | Jab lead é mão direita | NOT RUN |
+| Base | Switch | Troca papel, não anatomia | NOT RUN |
+| Jab | Extensão/retorno | Um movimento gera no máximo um evento | NOT RUN |
+| Jab | Jitter/duplicatas | Não gera golpes falsos repetidos | NOT RUN |
+| Jab | Mão fora do quadro | Não atribui golpe errado | NOT RUN |
+| Treino | Sequências | No máximo um cue ativo | NOT RUN |
+| Treino | Stop/restart | Cues antigos cancelados | NOT RUN |
+| UX | Feedback | Não cobre atleta/alvo/preview | NOT RUN |
+| Avaliação | Poucas amostras | Dados insuficientes, sem superestimar | NOT RUN |
+| Avaliação | Lateral | Solicita reposicionamento e recalibração | NOT RUN |
+| Relatório | Não mensurável | Não inventa massa/força/diagnóstico | NOT RUN |
+| Histórico | Offline | Perfil e sessões acessíveis | NOT RUN |
+| Histórico | Migração | Sem perda silenciosa | NOT RUN |
+| Privacidade | Sessão padrão | Vídeo não enviado/persistido | NOT RUN |
+| Desempenho | Sessão prolongada | FPS/latência/memória/temperatura registrados | NOT RUN |
+
+## Evidência mínima
+- Data/hora e commit SHA.
+- Unity Editor e pacote/modelo.
+- Dispositivo, SO e arquitetura.
+- Comando executado e resultado completo.
+- Logs ou captura sem dados pessoais.
+- Limitações observadas.
