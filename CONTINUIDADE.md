@@ -82,8 +82,8 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Estado: IN PROGRESS.
 - Auditoria remota: revisados CLAUDE.md, README, continuidade, plano, QA, privacidade, arquitetura, roadmap, contratos de pose, detector antigo, câmera, controlador de sessão e assemblies.
 - Implementação: criado `Assets/STRIKON/Runtime/PunchMotionDetector.cs`; criado `Assets/STRIKON/Tests/PunchMotionDetectorTests.cs`; controlador de sessão alterado para usar o detector temporal e reinicializá-lo ao trocar a base.
-- Comportamentos cobertos por testes escritos: ciclo extensão/retorno, baixa confiança, timestamps duplicados/fora de ordem, gaps longos e extensão sem retorno.
-- Testes: NOT RUN. Não há Unity Editor/compilador Unity disponível nesta sessão; não declarar PASS.
+- Comportamentos cobertos por testes escritos: ciclo extensão/retorno, baixa confiança, timestamps duplicados/fora de ordem, gaps longos e extensão sem retorno. Matriz QA atualizada; todos NOT RUN.
+- Testes: NOT RUN. Não há Unity Editor/compilador Unity disponível nesta sessão; não declarar PASS. Nenhum workflow GitHub Actions foi retornado para o commit consultado.
 - Builds Android/iOS e teste em aparelho: NOT RUN.
 - Limitação principal: detector usa ângulo 2D; não existe provedor real de pose conectado, cenas Unity, UI ou build instalável.
-- Próxima ação exata: obter ambiente Unity e rodar EditMode tests; corrigir erros; depois consolidar projeto Unity e integrar MediaPipe com validação de licença/suporte.
+- Próxima ação exata: abrir o projeto em ambiente Unity, rodar EditMode tests e corrigir erros; depois consolidar cenas/UI e integrar MediaPipe com validação de licença/suporte.
