@@ -11,12 +11,13 @@ namespace STRIKON.MediaPipe
 {
     /// <summary>
     /// CPU-first adapter for homuler MediaPipeUnityPlugin v0.16.3.
-    /// Assign the official pose_landmarker_full.bytes model in the Inspector.
-    /// Frames are processed locally and results are emitted on Unity's main thread.
+    /// Assign the official pose_landmarker_lite.bytes or pose_landmarker_full.bytes
+    /// model in the Inspector. Frames and landmarks stay on-device.
     /// </summary>
     public sealed class MediaPipePoseRunner : MonoBehaviour, IMediaPipePoseRunner
     {
         [SerializeField] private TextAsset modelAsset;
+        [SerializeField, Range(5, 30)] private int inferenceFramesPerSecond = 15;
         [SerializeField, Range(0.1f, 1f)] private float minimumDetectionConfidence = 0.6f;
         [SerializeField, Range(0.1f, 1f)] private float minimumPresenceConfidence = 0.6f;
         [SerializeField, Range(0.1f, 1f)] private float minimumTrackingConfidence = 0.6f;
@@ -27,6 +28,7 @@ namespace STRIKON.MediaPipe
         private Stopwatch clock;
         private Coroutine processingRoutine;
         private bool running;
+        private long lastInferenceTimestampMilliseconds = -1;
 
         public bool IsRunning => running;
         public event Action<double, MediaPipeLandmarkSample[]> PoseResultReceived;
@@ -41,7 +43,7 @@ namespace STRIKON.MediaPipe
 
             if (modelAsset == null || modelAsset.bytes == null || modelAsset.bytes.Length == 0)
             {
-                Debug.LogError("STRIKON MediaPipe: atribua pose_landmarker_full.bytes ao campo Model Asset.");
+                Debug.LogError("STRIKON MediaPipe: atribua o modelo Pose Landmarker (.bytes) ao campo Model Asset.");
                 return false;
             }
 
@@ -62,6 +64,7 @@ namespace STRIKON.MediaPipe
                 result = PoseLandmarkerResult.Alloc(1, false);
                 textureFrame = new TextureFrame(cameraTexture.width, cameraTexture.height, TextureFormat.RGBA32);
                 clock = Stopwatch.StartNew();
+                lastInferenceTimestampMilliseconds = -1;
                 running = true;
                 processingRoutine = StartCoroutine(ProcessFrames(cameraTexture));
                 return true;
@@ -78,6 +81,7 @@ namespace STRIKON.MediaPipe
         {
             var waitForEndOfFrame = new WaitForEndOfFrame();
             var imageProcessingOptions = new Mediapipe.Tasks.Vision.Core.ImageProcessingOptions(rotationDegrees: 0);
+            long minimumIntervalMilliseconds = Math.Max(1, 1000 / Mathf.Clamp(inferenceFramesPerSecond, 5, 30));
 
             while (running && cameraTexture != null && cameraTexture.isPlaying)
             {
@@ -85,6 +89,13 @@ namespace STRIKON.MediaPipe
 
                 if (!running || !cameraTexture.didUpdateThisFrame || cameraTexture.width <= 16)
                     continue;
+
+                long timestampMilliseconds = clock.ElapsedMilliseconds;
+                if (lastInferenceTimestampMilliseconds >= 0 &&
+                    timestampMilliseconds - lastInferenceTimestampMilliseconds < minimumIntervalMilliseconds)
+                    continue;
+
+                lastInferenceTimestampMilliseconds = timestampMilliseconds;
 
                 try
                 {
@@ -96,7 +107,6 @@ namespace STRIKON.MediaPipe
 
                     using (var image = textureFrame.BuildCPUImage())
                     {
-                        long timestampMilliseconds = clock.ElapsedMilliseconds;
                         bool detected = landmarker.TryDetectForVideo(
                             image,
                             timestampMilliseconds,
@@ -169,6 +179,7 @@ namespace STRIKON.MediaPipe
             clock?.Stop();
             clock = null;
             result = default;
+            lastInferenceTimestampMilliseconds = -1;
         }
 
         private void OnDisable() => Stop();
