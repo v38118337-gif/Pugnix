@@ -6,7 +6,7 @@
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
 - Branch de trabalho: confirmar com Git.
-- Último commit confirmado: 9f9050d874e05e9463437527b7f63298a5013b12 (branch main).
+- Último commit confirmado: 8028719b442a5d0c2b1293855e1f6fc8c6b315f0 (branch main; atualizar após este checkpoint).
 - Fase atual: evolução do núcleo de análise; integração real de pose e app Unity completo ainda pendentes.
 - Situação: fundação de câmera/sessão e detector temporal experimental publicados; ainda não há aplicativo instalável nem inferência real de pose.
 
