@@ -7,12 +7,12 @@ O plano detalhado e os critérios de saída estão em [IMPLEMENTATION_MASTERPLAN
 - [x] Contrato independente de landmarks
 - [x] Detector heurístico experimental de jab
 - [x] Controlador de sessão e preview de câmera
-- [x] Testes unitários básicos
+- [x] Testes unitários básicos\n- [x] Detector temporal experimental com filtros de confiança, timestamps, gap e cooldown\n- [ ] Executar novos testes do detector no Unity Editor
 - [ ] Executar testes no Unity Editor
 - [ ] Consolidar projeto Unity completo e reproduzível
 
 ## MVP 1 — aplicativo e câmera
-- [ ] Estrutura completa do projeto Unity e cenas funcionais
+- [ ] Estrutura completa do projeto Unity e cenas funcionais\n- [ ] Interface de treino com feedback não obstrutivo
 - [ ] Navegação mobile, onboarding e perfil local
 - [ ] Permissões, preview, orientação e ciclo de vida da câmera
 - [ ] Calibração frontal e lateral guiada
