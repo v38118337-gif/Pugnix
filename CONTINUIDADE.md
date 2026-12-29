@@ -200,4 +200,4 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Documento de escopo criado em Documentation/PUNCH_RECOGNITION.md para registrar parâmetros, limitações e critérios de validação. Commit anterior: c951be4ba0280d902568707c7baa1cfce47f6512.
 - Commit mais recente de documentação e regressão: df2a8dbd951042d5d9e76515b84700cfeb6d7906. Inclui caso Cross-Jab reverso, documentação de escopo/limites e matriz QA atualizada.
 
-- HUD atualizado para exibir contadores separados Jab/Cross/combinações e status tipado de candidatos/combinações; validação visual e funcional em aparelho permanece NOT RUN.
+- HUD atualizado para exibir contadores separados Jab/Cross/combinações e status tipado de candidatos/combinações; validação visual e funcional em aparelho permanece NOT RUN. Commit: 80bcc09a07e748cc39bea89a2d817f83dd711578.
