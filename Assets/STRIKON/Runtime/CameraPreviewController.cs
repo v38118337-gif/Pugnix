@@ -4,14 +4,17 @@ using UnityEngine;
 namespace STRIKON
 {
     /// <summary>
-    /// Minimal camera lifecycle wrapper. No frames are uploaded or persisted.
+    /// Camera lifecycle wrapper. Prefers the front-facing camera for boxing
+    /// self-training. Frames remain local and are never persisted here.
     /// </summary>
     public sealed class CameraPreviewController : MonoBehaviour
     {
         private WebCamTexture webcam;
+        private bool selectedCameraIsFrontFacing;
 
         public WebCamTexture Texture => webcam;
         public bool IsRunning => webcam != null && webcam.isPlaying;
+        public bool IsFrontFacing => selectedCameraIsFrontFacing;
 
         public IEnumerator StartCamera()
         {
@@ -27,7 +30,18 @@ namespace STRIKON
             if (devices == null || devices.Length == 0)
                 yield break;
 
-            webcam = new WebCamTexture(devices[0].name, 1280, 720, 30);
+            int selectedIndex = 0;
+            for (int i = 0; i < devices.Length; i++)
+            {
+                if (devices[i].isFrontFacing)
+                {
+                    selectedIndex = i;
+                    break;
+                }
+            }
+
+            selectedCameraIsFrontFacing = devices[selectedIndex].isFrontFacing;
+            webcam = new WebCamTexture(devices[selectedIndex].name, 1280, 720, 30);
             webcam.Play();
 
             float timeout = 5f;
