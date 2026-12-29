@@ -27,8 +27,8 @@ namespace STRIKON
     }
 
     /// <summary>
-    /// Converts plugin runner results to the app's normalized IPoseSource
-    /// contract. A concrete runner must be supplied by the plugin package.
+    /// Converts the concrete plugin runner's results to the app's normalized
+    /// IPoseSource contract. The runner lives in a separately gated assembly.
     /// </summary>
     public sealed class MediaPipePoseSource : IManagedPoseSource, IDisposable
     {
