@@ -8,7 +8,9 @@ O plano detalhado e os critérios de saída estão em [IMPLEMENTATION_MASTERPLAN
 - [x] Detector temporal experimental
 - [x] Controlador de sessão e preview de câmera
 - [x] Mapper de 33 landmarks MediaPipe
-- [x] Fronteira `IPoseSource` / `IMediaPipePoseRunner`
+- [x] Adapter IPoseSource / IMediaPipePoseRunner
+- [x] Runner Pose Landmarker v0.16.3 condicionado ao pacote e símbolo
+- [x] Instalador de cena para conectar runner e sessão
 - [ ] Executar testes de detector e mapper no Unity Editor
 - [ ] Consolidar projeto Unity completo e reproduzível
 
@@ -21,12 +23,13 @@ O plano detalhado e os critérios de saída estão em [IMPLEMENTATION_MASTERPLAN
 - [ ] Overlay corporal e estados de enquadramento
 
 ## MVP 2 — visão computacional
-- [x] Selecionar MediaPipeUnityPlugin v0.16.3 como candidato técnico para avaliação
+- [x] Selecionar MediaPipeUnityPlugin v0.16.3
 - [x] Documentar requisitos de binários, modelo e plataformas
+- [x] Implementar runner concreto contra a API Tasks v0.16.3
 - [ ] Importar pacote de release e verificar licenças/artefatos
 - [ ] Executar sample oficial Pose Landmarker
-- [ ] Implementar runner concreto contra a API do pacote importado
-- [ ] Integrar inferência real no dispositivo
+- [ ] Compilar assembly STRIKON.MediaPipe com o símbolo habilitado
+- [ ] Integrar e validar inferência real no dispositivo
 - [x] Mapeamento dos 33 landmarks e confiança para contrato interno
 - [ ] Normalização validada de coordenadas, rotação e espelhamento
 - [ ] Testes de oclusão, baixa confiança e frames perdidos
