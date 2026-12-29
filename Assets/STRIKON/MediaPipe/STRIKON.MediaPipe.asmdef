@@ -1,0 +1,19 @@
+{
+  "name": "STRIKON.MediaPipe",
+  "rootNamespace": "STRIKON.MediaPipe",
+  "references": [
+    "STRIKON.Runtime",
+    "Mediapipe.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "STRIKON_MEDIAPIPE_PLUGIN"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
