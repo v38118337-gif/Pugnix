@@ -186,7 +186,7 @@ namespace STRIKON
         {
             try
             {
-                return managed.Start(cameraController.Texture) && managed.IsReady;
+                return managed.Start(cameraController.Texture, cameraController.IsFrontFacing) && managed.IsReady;
             }
             catch (Exception exception)
             {
