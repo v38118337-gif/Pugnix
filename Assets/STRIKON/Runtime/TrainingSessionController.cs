@@ -8,7 +8,7 @@ namespace STRIKON
     {
         private CameraPreviewController cameraController;
         private IPoseSource poseSource;
-        private JabDetector jabDetector;
+        private PunchMotionDetector punchDetector;
         private Coroutine startupRoutine;
         private float elapsedSeconds;
         private int jabCandidates;
@@ -36,12 +36,14 @@ namespace STRIKON
             if (poseSource != null)
                 poseSource.PoseReceived -= SubmitPoseFrame;
 
-            if (jabDetector != null)
-                jabDetector.HandJabCandidateDetected -= OnJabCandidate;
+            if (punchDetector != null)
+                punchDetector.CandidateDetected -= OnPunchCandidate;
 
             cameraController = camera;
-            jabDetector = new JabDetector();
-            jabDetector.HandJabCandidateDetected += OnJabCandidate;
+            punchDetector = new PunchMotionDetector(HasConfiguredStance
+                ? BoxingStanceRules.GetLeadHand(activeStance)
+                : HandSide.Left);
+            punchDetector.CandidateDetected += OnPunchCandidate;
             SetPoseSource(source);
 
             StatusChanged?.Invoke(HasConfiguredStance
@@ -57,8 +59,15 @@ namespace STRIKON
                 throw new ArgumentOutOfRangeException(nameof(stance));
 
             activeStance = stance;
-            if (jabDetector != null)
-                jabDetector.Reset();
+            if (punchDetector != null)
+                    punchDetector.Reset();
+
+            if (punchDetector != null && HasConfiguredStance)
+            {
+                punchDetector.CandidateDetected -= OnPunchCandidate;
+                punchDetector = new PunchMotionDetector(BoxingStanceRules.GetLeadHand(activeStance));
+                punchDetector.CandidateDetected += OnPunchCandidate;
+            }
 
             StatusChanged?.Invoke(HasConfiguredStance
                 ? "Base ativa: " + activeStance + ". Jab atribuído à mão " +
@@ -138,7 +147,7 @@ namespace STRIKON
 
             elapsedSeconds = 0f;
             jabCandidates = 0;
-            jabDetector.Reset();
+            punchDetector.Reset();
             active = true;
             startupRoutine = null;
 
@@ -170,11 +179,11 @@ namespace STRIKON
 
         public void SubmitPoseFrame(PoseFrame frame)
         {
-            if (active && HasConfiguredStance && frame != null && jabDetector != null)
-                jabDetector.Process(frame, BoxingStanceRules.GetLeadHand(activeStance));
+            if (active && HasConfiguredStance && frame != null && punchDetector != null)
+                punchDetector.Process(frame);
         }
 
-        private void OnJabCandidate(HandSide hand)
+        private void OnPunchCandidate(HandSide hand)
         {
             if (!active) return;
             lastJabHand = hand;
@@ -188,8 +197,8 @@ namespace STRIKON
             if (poseSource != null)
                 poseSource.PoseReceived -= SubmitPoseFrame;
 
-            if (jabDetector != null)
-                jabDetector.HandJabCandidateDetected -= OnJabCandidate;
+            if (punchDetector != null)
+                punchDetector.CandidateDetected -= OnPunchCandidate;
 
             StopSession();
         }
