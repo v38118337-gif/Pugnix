@@ -4,9 +4,9 @@ Aplicativo multiplataforma de treinamento de boxe com análise corporal por câm
 
 ## Estado atual
 
-O núcleo contém contrato de pose, preview de câmera, controle de sessão, detector temporal experimental, mapper dos 33 landmarks MediaPipe e uma fronteira de integração para o runner nativo. **O MediaPipe ainda não executa inferência real**: falta importar o pacote nativo de release, o modelo e implementar o runner concreto contra a API efetivamente incluída no pacote. O projeto Unity completo, UI e builds móveis também permanecem pendentes.
+O núcleo contém contrato de pose, preview de câmera, controle de sessão, detector temporal experimental, mapper dos 33 landmarks MediaPipe, adapter e runner concreto condicionado à importação do plugin. O runner já usa a API Tasks do homuler v0.16.3 em modo VIDEO/CPU e consome uma textura da câmera. **Ainda não foi compilado nem executado**, pois o pacote nativo, o modelo e o ambiente Unity não estão no repositório/sessão. O projeto Unity completo, UI e builds móveis também permanecem pendentes.
 
-**Não conte golpes nem atribua notas técnicas sem um provedor de pose real conectado e validado.** A heurística atual é experimental e não substitui avaliação de treinador.
+**Não conte golpes nem atribua notas técnicas sem inferência real validada.** A heurística atual é experimental e não substitui avaliação de treinador.
 
 ## Decisões do produto
 
@@ -19,7 +19,7 @@ O núcleo contém contrato de pose, preview de câmera, controle de sessão, det
 
 ## Integração MediaPipe
 
-A decisão técnica e os passos para importar o pacote estão em [Documentação da integração MediaPipe](Documentation/MEDIAPIPE_INTEGRATION.md). Versão candidata fixada para avaliação: homuler MediaPipeUnityPlugin v0.16.3. Não é suficiente adicionar o repositório-fonte ao manifest: o pacote de release contém bibliotecas nativas e recursos necessários.
+A decisão, configuração e validação estão em [Documentação da integração MediaPipe](Documentation/MEDIAPIPE_INTEGRATION.md). Versão pinada: homuler MediaPipeUnityPlugin v0.16.3. Após importar o pacote completo, adicionar o símbolo `STRIKON_MEDIAPIPE_PLUGIN`, atribuir o modelo no Inspector e conectar os componentes de cena descritos no guia.
 
 ## Como continuar o desenvolvimento
 
