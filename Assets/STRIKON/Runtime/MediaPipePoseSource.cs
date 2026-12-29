@@ -22,7 +22,7 @@ namespace STRIKON
     {
         bool IsRunning { get; }
         event Action<double, MediaPipeLandmarkSample[]> PoseResultReceived;
-        bool Start(WebCamTexture cameraTexture);
+        bool Start(WebCamTexture cameraTexture, bool isFrontFacing);
         void Stop();
     }
 
