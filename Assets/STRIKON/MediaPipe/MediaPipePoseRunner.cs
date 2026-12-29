@@ -1,0 +1,178 @@
+#if STRIKON_MEDIAPIPE_PLUGIN
+using System;
+using System.Collections;
+using System.Diagnostics;
+using Mediapipe.Tasks.Vision.PoseLandmarker;
+using Mediapipe.Unity.Experimental;
+using UnityEngine;
+using Debug = UnityEngine.Debug;
+
+namespace STRIKON.MediaPipe
+{
+    /// <summary>
+    /// CPU-first adapter for homuler MediaPipeUnityPlugin v0.16.3.
+    /// Assign the official pose_landmarker_full.bytes model in the Inspector.
+    /// Frames are processed locally and results are emitted on Unity's main thread.
+    /// </summary>
+    public sealed class MediaPipePoseRunner : MonoBehaviour, IMediaPipePoseRunner
+    {
+        [SerializeField] private TextAsset modelAsset;
+        [SerializeField, Range(0.1f, 1f)] private float minimumDetectionConfidence = 0.6f;
+        [SerializeField, Range(0.1f, 1f)] private float minimumPresenceConfidence = 0.6f;
+        [SerializeField, Range(0.1f, 1f)] private float minimumTrackingConfidence = 0.6f;
+
+        private PoseLandmarker landmarker;
+        private TextureFrame textureFrame;
+        private PoseLandmarkerResult result;
+        private Stopwatch clock;
+        private Coroutine processingRoutine;
+        private bool running;
+
+        public bool IsRunning => running;
+        public event Action<double, MediaPipeLandmarkSample[]> PoseResultReceived;
+
+        public bool Start(WebCamTexture cameraTexture)
+        {
+            if (running)
+                return true;
+
+            if (cameraTexture == null || !cameraTexture.isPlaying || cameraTexture.width <= 16)
+                return false;
+
+            if (modelAsset == null || modelAsset.bytes == null || modelAsset.bytes.Length == 0)
+            {
+                Debug.LogError("STRIKON MediaPipe: atribua pose_landmarker_full.bytes ao campo Model Asset.");
+                return false;
+            }
+
+            try
+            {
+                var options = new PoseLandmarkerOptions(
+                    new Mediapipe.Tasks.Core.BaseOptions(
+                        Mediapipe.Tasks.Core.BaseOptions.Delegate.CPU,
+                        modelAssetBuffer: modelAsset.bytes),
+                    runningMode: Mediapipe.Tasks.Vision.Core.RunningMode.VIDEO,
+                    numPoses: 1,
+                    minPoseDetectionConfidence: minimumDetectionConfidence,
+                    minPosePresenceConfidence: minimumPresenceConfidence,
+                    minTrackingConfidence: minimumTrackingConfidence,
+                    outputSegmentationMasks: false);
+
+                landmarker = PoseLandmarker.CreateFromOptions(options);
+                result = PoseLandmarkerResult.Alloc(1, false);
+                textureFrame = new TextureFrame(cameraTexture.width, cameraTexture.height, TextureFormat.RGBA32);
+                clock = Stopwatch.StartNew();
+                running = true;
+                processingRoutine = StartCoroutine(ProcessFrames(cameraTexture));
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError("STRIKON MediaPipe: falha ao iniciar Pose Landmarker: " + exception);
+                ReleaseResources();
+                return false;
+            }
+        }
+
+        private IEnumerator ProcessFrames(WebCamTexture cameraTexture)
+        {
+            var waitForEndOfFrame = new WaitForEndOfFrame();
+            var imageProcessingOptions = new Mediapipe.Tasks.Vision.Core.ImageProcessingOptions(rotationDegrees: 0);
+
+            while (running && cameraTexture != null && cameraTexture.isPlaying)
+            {
+                yield return waitForEndOfFrame;
+
+                if (!running || !cameraTexture.didUpdateThisFrame || cameraTexture.width <= 16)
+                    continue;
+
+                try
+                {
+                    // MediaPipe uses a top-left image origin; Unity texture data is bottom-left.
+                    textureFrame.ReadTextureOnCPU(
+                        cameraTexture,
+                        flipHorizontally: false,
+                        flipVertically: true);
+
+                    using (var image = textureFrame.BuildCPUImage())
+                    {
+                        long timestampMilliseconds = clock.ElapsedMilliseconds;
+                        bool detected = landmarker.TryDetectForVideo(
+                            image,
+                            timestampMilliseconds,
+                            imageProcessingOptions,
+                            ref result);
+
+                        if (detected &&
+                            result.poseLandmarks != null &&
+                            result.poseLandmarks.Count > 0)
+                        {
+                            var points = result.poseLandmarks[0].landmarks;
+                            if (points != null && points.Count >= 33)
+                            {
+                                var samples = new MediaPipeLandmarkSample[33];
+                                for (int i = 0; i < samples.Length; i++)
+                                {
+                                    var point = points[i];
+                                    samples[i] = new MediaPipeLandmarkSample(
+                                        new Vector3(point.x, point.y, point.z),
+                                        point.visibility.GetValueOrDefault(),
+                                        point.presence.GetValueOrDefault(),
+                                        point.visibility.HasValue,
+                                        point.presence.HasValue);
+                                }
+
+                                PoseResultReceived?.Invoke(timestampMilliseconds, samples);
+                            }
+                        }
+                    }
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError("STRIKON MediaPipe: erro durante inferência: " + exception);
+                    break;
+                }
+
+                yield return null;
+            }
+
+            running = false;
+            processingRoutine = null;
+            ReleaseResources();
+        }
+
+        public void Stop()
+        {
+            running = false;
+            if (processingRoutine != null)
+            {
+                StopCoroutine(processingRoutine);
+                processingRoutine = null;
+            }
+            ReleaseResources();
+        }
+
+        private void ReleaseResources()
+        {
+            if (landmarker != null)
+            {
+                ((IDisposable)landmarker).Dispose();
+                landmarker = null;
+            }
+
+            if (textureFrame != null)
+            {
+                textureFrame.Dispose();
+                textureFrame = null;
+            }
+
+            clock?.Stop();
+            clock = null;
+            result = default;
+        }
+
+        private void OnDisable() => Stop();
+        private void OnDestroy() => Stop();
+    }
+}
+#endif
