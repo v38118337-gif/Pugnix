@@ -91,14 +91,26 @@ namespace STRIKON
         public void SetPoseSource(IPoseSource source)
         {
             if (poseSource != null)
+            {
                 poseSource.PoseReceived -= SubmitPoseFrame;
+                if (active && poseSource is IManagedPoseSource previousManaged)
+                    previousManaged.Stop();
+            }
 
             poseSource = source;
 
             if (poseSource != null)
                 poseSource.PoseReceived += SubmitPoseFrame;
 
-            if (!active)
+            if (active && cameraController != null && cameraController.IsRunning &&
+                poseSource is IManagedPoseSource managed)
+            {
+                bool started = TryStartManagedSource(managed);
+                StatusChanged?.Invoke(started
+                    ? "Câmera e provedor de pose ativos."
+                    : "Câmera ativa; o provedor de pose não iniciou.");
+            }
+            else if (!active)
             {
                 string state = poseSource == null
                     ? "Nenhum provedor de pose conectado."
@@ -153,7 +165,14 @@ namespace STRIKON
             active = true;
             startupRoutine = null;
 
-            if (poseSource == null)
+            if (poseSource is IManagedPoseSource managed)
+            {
+                bool started = TryStartManagedSource(managed);
+                StatusChanged?.Invoke(started
+                    ? "Câmera e provedor de pose ativos."
+                    : "Câmera ativa, mas a inferência de pose não iniciou. Nenhum golpe será analisado.");
+            }
+            else if (poseSource == null)
                 StatusChanged?.Invoke("Câmera ativa. Conecte um provedor de pose para analisar golpes.");
             else if (!poseSource.IsReady)
                 StatusChanged?.Invoke("Câmera ativa. Aguardando o provedor de pose.");
@@ -161,6 +180,19 @@ namespace STRIKON
                 StatusChanged?.Invoke("Câmera e provedor de pose ativos.");
 
             SessionChanged?.Invoke();
+        }
+
+        private bool TryStartManagedSource(IManagedPoseSource managed)
+        {
+            try
+            {
+                return managed.Start(cameraController.Texture) && managed.IsReady;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError("Falha ao iniciar provedor de pose: " + exception.Message);
+                return false;
+            }
         }
 
         public void StopSession()
@@ -172,6 +204,9 @@ namespace STRIKON
             }
 
             active = false;
+            if (poseSource is IManagedPoseSource managed)
+                managed.Stop();
+
             if (cameraController != null)
                 cameraController.StopCamera();
 
