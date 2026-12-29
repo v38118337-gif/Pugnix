@@ -6,9 +6,9 @@
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
 - Branch de trabalho: confirmar com Git.
-- Último commit confirmado: preencher com SHA real; nunca adivinhar.
-- Fase atual: auditoria inicial e consolidação do projeto Unity.
-- Situação: documentação e instruções autônomas preparadas. A implementação mobile ainda precisa ser auditada, construída e validada no ambiente de desenvolvimento.
+- Último commit confirmado: 9f9050d874e05e9463437527b7f63298a5013b12 (branch main).
+- Fase atual: evolução do núcleo de análise; integração real de pose e app Unity completo ainda pendentes.
+- Situação: fundação de câmera/sessão e detector temporal experimental publicados; ainda não há aplicativo instalável nem inferência real de pose.
 
 ## Objetivo e decisões fixas
 - Aplicativo Android e iOS; foco atual exclusivamente mobile.
@@ -47,7 +47,7 @@ Começar lendo CLAUDE.md, README.md, Documentation/IMPLEMENTATION_MASTERPLAN.md,
 ## Registro de sessões
 | Data | Agente/ambiente | Trabalho concluído | Testes e resultado | Commit | Próxima ação |
 |---|---|---|---|---|---|
-| 2026-12-29 | Preparação do repositório | Documentação e requisitos mobile preparados | Nenhum teste Unity executado nesta preparação | Consultar Git para SHA atual | Auditoria e implementação no Claude Code |
+| 2026-12-29 | Preparação do repositório | Documentação e requisitos mobile preparados | Nenhum teste Unity executado nesta preparação | Consultar Git para SHA atual | Auditoria e implementação no Claude Code |\n| 2026-12-29 | Assistente GitHub | Detector temporal experimental, testes de regressão escritos e integração ao controlador de sessão | NOT RUN: Unity indisponível; workflows de CI não encontrados para o commit | 9f9050d874e05e9463437527b7f63298a5013b12 | Rodar EditMode tests no Unity; corrigir; criar projeto Unity completo e integrar inferência real |
 
 ## Estado de testes e builds
 - Unity EditMode: NOT RUN nesta preparação.
@@ -72,7 +72,7 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 9. Atualizar o registro com a data real do ambiente; não copiar a data de exemplo se estiver desatualizada.
 
 ## Em andamento
-- Nenhuma implementação de código iniciada por esta preparação. Próxima ação: auditoria técnica completa no Claude Code.
+- Implementação remota concluída nesta sessão; sem alterações locais neste ambiente. Próxima ação: executar os testes no Unity Editor e continuar a integração de pose.
 
 
 ## Sessão adicional — 2026-12-29
