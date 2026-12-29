@@ -6,7 +6,7 @@
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
 - Branch de trabalho: main.
-- Último commit confirmado: cc13f760b127b08c4b0caa9f4202394275a1290f (branch main).
+- Último commit confirmado antes desta auditoria: 88c5345ceee0bc70bb6be96c9b455e6a298f2761 (branch main).
 - Fase atual: primeira cena e UI mobile preparadas; integração MediaPipe codificada; compilação e validação no Unity/aparelho pendentes.
 - Situação: mapper de 33 pontos, adapter, runner concreto condicionado ao plugin, installer, tela de treino e ferramenta Editor de criação da cena publicados. Inferência real ainda não foi compilada nem executada; não há APK validado.
 
@@ -28,6 +28,7 @@
 - [x] Regras de privacidade e limites de medição criadas.
 - [x] Auditoria parcial do núcleo e dos documentos pelo assistente GitHub em 2026-12-29.
 - [ ] Auditoria local completa do projeto e Git status pelo Claude Code.
+- [x] Auditoria estática remota dos contratos de câmera, sessão, UI, mapper, runner, installer, assemblies e manifest.
 - [x] Metadado mínimo do projeto Unity criado e versão de referência fixada em 6000.3.25f1.
 - [ ] Projeto Unity completo e reproduzível.
 - [x] Primeira tela mobile (preview, timer, estado, seleção de base e controles de sessão) e ferramenta Editor para gerar cena.
@@ -78,7 +79,7 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 9. Atualizar o registro com a data real do ambiente; não copiar a data de exemplo se estiver desatualizada.
 
 ## Em andamento
-- Implementação remota concluída nesta sessão; sem alterações locais neste ambiente. Próxima ação: executar os testes no Unity Editor e continuar a integração de pose.
+- Auditoria estática remota dos arquivos de integração concluída; sem Unity Editor/compilador nesta sessão. O manifest contém apenas Test Framework e uGUI; o pacote MediaPipe prebuilt e o modelo continuam externos e não foram importados. A cena ainda é gerada pelo menu Editor e não está commitada. Não há evidência de compilação ou teste de execução.
 
 
 ## Sessão adicional — 2026-12-29
@@ -160,3 +161,14 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Testes continuam NOT RUN; não existe Unity Editor disponível nesta sessão. Não declarar a UI ou inferência como executadas.
 - Commits desta etapa: adapter `e31856b1c1ddd7761bd4060f249a3b09fba8dbf9`; evento do controlador `cb0b2fc0712deb89648a7e6414a2a4c21b803440`; emissão de perda de pose `b0ea394b47ccfbc71693cf60faabb5cb97d65773`; UI de tracking `10cb9ea939d6dc81df23785db53b1a0a46d77bc4`; limpeza ao encerrar `95e627ca872a599d1bde8a85449985baebba49f7`; docs `832e175632c2399b525056275149a5518d9695fc`, `f15eb6997fbd385efef72b2e4b185823cd918c7d`, `24d9271345d67fa376a19a93c89480f5dc01143a`, `cc13f760b127b08c4b0caa9f4202394275a1290f`.
 - Próxima ação exata: importar MediaPipe v0.16.3 e executar a cena gerada no Unity 6000.3.25f1. Primeiro confirmar compilação; depois validar frontal/vertical/rotação, detecção e perda de tracking com webcam e Android ARM64.
+
+
+## Continuação — auditoria estática de integração (2026-12-29)
+- Estado: IN PROGRESS; revisão de código remoto concluída, execução Unity ainda BLOCKED.
+- HEAD confirmado na branch `main` antes desta atualização: `88c5345ceee0bc70bb6be96c9b455e6a298f2761`.
+- Arquivos revisados nesta passagem: `MediaPipePoseRunner.cs`, `MediaPipePoseSource.cs`, `TrainingSessionController.cs`, `STRIKONMobileUI.cs`, `STRIKONSceneSetupWindow.cs`, `CameraPreviewController.cs`, `PoseFrame.cs`, `MediaPipePoseMapper.cs`, `MediaPipePoseSourceInstaller.cs`, os três asmdefs relevantes, `Packages/manifest.json`, guia MediaPipe e matriz QA.
+- Verificações estáticas: assinatura de inicialização gerenciada propaga a informação de câmera frontal; source faz subscribe/unsubscribe do runner; sessão inicia/paralisa câmera e source gerenciado; mapper conserva a identidade anatômica dos 33 landmarks; installer conecta o runner ao controlador depois do Start da UI; cena é criada pelo menu Editor.
+- Limitações confirmadas: `Packages/manifest.json` só declara Test Framework e uGUI; o pacote MediaPipe e o modelo não estão presentes no repositório. A assembly `STRIKON.MediaPipe` só compila quando o pacote e o símbolo `STRIKON_MEDIAPIPE_PLUGIN` estiverem disponíveis. A cena ainda não existe no Git até ser gerada no Unity Editor.
+- Nenhum erro de compilação pode ser confirmado ou descartado por esta auditoria textual. EditMode, PlayMode, Android, iOS e teste físico permanecem NOT RUN.
+- Decisão: não implementar overlay de esqueleto ainda. Sem validação de rotação/espelhamento entre preview e landmarks, um overlay poderia parecer correto em uma orientação e ficar anatomicamente desalinhado em outra.
+- Próxima ação exata: abrir no Unity 6000.3.25f1, importar o pacote prebuilt v0.16.3 completo, ativar `STRIKON_MEDIAPIPE_PLUGIN`, gerar a cena e executar primeiro o sample oficial Pose Landmarker; então compilar o STRIKON e registrar erros reais antes de adicionar overlay.
