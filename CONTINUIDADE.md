@@ -6,7 +6,7 @@
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
 - Branch de trabalho: main.
-- Último commit confirmado: 81d470ad24401c1772bfeeae8529f95182d2ddcb (branch main).
+- Último commit confirmado: cc13f760b127b08c4b0caa9f4202394275a1290f (branch main).
 - Fase atual: primeira cena e UI mobile preparadas; integração MediaPipe codificada; compilação e validação no Unity/aparelho pendentes.
 - Situação: mapper de 33 pontos, adapter, runner concreto condicionado ao plugin, installer, tela de treino e ferramenta Editor de criação da cena publicados. Inferência real ainda não foi compilada nem executada; não há APK validado.
 
@@ -149,3 +149,14 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Commits: `ProjectVersion.txt` `fb5d1f8cd657514538b1bc31f92c8f846e2b2fbb`; ambiente `9044bfbd598f24b89c1e6770101c71fcff727550`; testes de base `b317762068df930356a49c24aad5530d0919c6a6`; mapper edge tests `0b065e1b8761a320f4c95b2eeb9ce0004cef62bd`; docs `ad138b34011db29d196ab08a8c7a08bc43a86de1`, `93fa51cf74a9975237f419d34c3002fe70c11ea4`, `81d470ad24401c1772bfeeae8529f95182d2ddcb`.
 - Nenhum build, EditMode/PlayMode ou teste em aparelho executado. O repositório ainda depende de importação do pacote prebuilt MediaPipe v0.16.3 e modelo.
 - Próxima ação exata: abrir raiz no Unity 6000.3.25f1, confirmar importação limpa, importar plugin completo, ativar símbolo, gerar cena pelo menu e executar os testes; registrar os primeiros erros do compilador e corrigi-los.
+
+
+## Continuação — estado de rastreamento corporal
+- Estado: IN PROGRESS; código publicado, execução no Unity ainda pendente.
+- `MediaPipePoseRunner` agora emite resultado vazio quando nenhum corpo é detectado e emite limpeza de tracking quando o loop termina.
+- `MediaPipePoseSource` converte resultado ausente/inválido em evento de pose nulo; `TrainingSessionController` encaminha frames válidos e perda de tracking à camada de apresentação.
+- `STRIKONMobileUI` mostra mensagens distintas de corpo detectado e não detectado, com instruções para distância, iluminação e enquadramento. O estado é limpo quando o runner encerra.
+- Atualizados QA, arquitetura, guia da primeira cena e README.
+- Testes continuam NOT RUN; não existe Unity Editor disponível nesta sessão. Não declarar a UI ou inferência como executadas.
+- Commits desta etapa: adapter `e31856b1c1ddd7761bd4060f249a3b09fba8dbf9`; evento do controlador `cb0b2fc0712deb89648a7e6414a2a4c21b803440`; emissão de perda de pose `b0ea394b47ccfbc71693cf60faabb5cb97d65773`; UI de tracking `10cb9ea939d6dc81df23785db53b1a0a46d77bc4`; limpeza ao encerrar `95e627ca872a599d1bde8a85449985baebba49f7`; docs `832e175632c2399b525056275149a5518d9695fc`, `f15eb6997fbd385efef72b2e4b185823cd918c7d`, `24d9271345d67fa376a19a93c89480f5dc01143a`, `cc13f760b127b08c4b0caa9f4202394275a1290f`.
+- Próxima ação exata: importar MediaPipe v0.16.3 e executar a cena gerada no Unity 6000.3.25f1. Primeiro confirmar compilação; depois validar frontal/vertical/rotação, detecção e perda de tracking com webcam e Android ARM64.
