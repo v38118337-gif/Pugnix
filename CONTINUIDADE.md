@@ -6,7 +6,7 @@
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
 - Branch de trabalho: main.
-- Último HEAD confirmado após a atualização documental: 9bcee7e53e613dcb2690189b9814a2a7ede6c7d5 (branch main; commit de sincronização documental). Último commit de código antes da auditoria: 88c5345ceee0bc70bb6be96c9b455e6a298f2761.
+- Último commit de implementação/documentação anterior a esta correção: 9bcee7e53e613dcb2690189b9814a2a7ede6c7d5. Esta atualização corrige apenas a referência histórica; não altera código. Último commit de código antes da auditoria: 88c5345ceee0bc70bb6be96c9b455e6a298f2761.
 - Fase atual: primeira cena e UI mobile preparadas; integração MediaPipe codificada; compilação e validação no Unity/aparelho pendentes.
 - Situação: mapper de 33 pontos, adapter, runner concreto condicionado ao plugin, installer, tela de treino e ferramenta Editor de criação da cena publicados. Inferência real ainda não foi compilada nem executada; não há APK validado.
 
