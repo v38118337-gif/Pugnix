@@ -4,7 +4,7 @@ Aplicativo multiplataforma de treinamento de boxe com treinador 3D e análise co
 
 ## Estado atual
 
-Este repositório contém a fundação inicial do MVP: contratos de pose, detector experimental de jab, controle de sessão, preview de câmera e testes unitários básicos. A integração real de pose, o aplicativo Unity completo, a interface final, o treinador 3D e builds móveis ainda precisam ser implementados e validados.
+Este repositório contém a fundação inicial do MVP: contratos de pose, preview de câmera, controle de sessão e um detector temporal experimental de movimento de golpe com testes de regressão. A integração real de pose, o aplicativo Unity completo, a interface funcional, o treinador 3D e builds móveis ainda precisam ser implementados e validados.
 
 **Não conte golpes nem atribua notas técnicas sem um provedor de pose real conectado e validado.** A heurística atual é experimental e não substitui avaliação de treinador.
 
@@ -49,3 +49,7 @@ Vídeo deve ser processado localmente por padrão. Não enviar nem armazenar ví
 ## Continuidade entre sessões
 
 O arquivo [CONTINUIDADE.md](CONTINUIDADE.md) é obrigatório para retomar o desenvolvimento após desligamento do computador, travamento do agente ou expiração da sessão. O Claude Code deve lê-lo no início e atualizá-lo durante o trabalho e antes de parar. Ele registra estado, branch, commit, testes, bloqueios e próxima ação. Commits frequentes continuam obrigatórios: o arquivo não recupera alterações locais que nunca foram salvas.
+
+
+## Última evolução do núcleo
+Foi adicionado um detector temporal experimental que exige extensão e retorno do cotovelo, confiança mínima, timestamps válidos, continuidade de frames e cooldown. Ele substitui a heurística antiga no controlador de sessão. Ainda não é uma experiência testável ponta a ponta: falta conectar inferência real de pose, criar cenas e interface, e compilar/validar no aparelho.
