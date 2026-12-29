@@ -63,3 +63,7 @@ Test representative Android/iPhone devices when available. Record FPS, inference
 
 ## Acceptance principles
 Correctness over feature count. Uncertainty is a valid result. No fake production data. No overlapping cues. Local-first privacy. Claims must be supported by measurable evidence.
+
+
+## Protocolo transversal — continuidade
+Todas as fases devem manter CONTINUIDADE.md atualizado. A continuidade não é uma fase opcional: deve acontecer durante todo o ciclo. No início de cada sessão, ler o arquivo e reconciliar com Git. Após cada etapa, registrar evidências, testes, commit e próxima ação. Antes de parar ou quando houver risco de perda de contexto, criar checkpoint. Em caso de reinício, retomar pelo arquivo e validar o estado real, sem depender do histórico do chat.
