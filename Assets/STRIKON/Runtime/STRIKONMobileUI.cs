@@ -79,7 +79,12 @@ namespace STRIKON
 
             var stanceRow = CreatePanel(panel.transform, "Stance Buttons",
                 new Vector2(0.04f, 0.15f), new Vector2(0.96f, 0.30f));
-            stanceButton = CreateButton(stanceRow.transform, "Alternar base", new Vector2(0f, 0f), new Vector2(1f, 1f), session.SwitchStance);
+            CreateButton(stanceRow.transform, "ORTODOXA", new Vector2(0f, 0f), new Vector2(0.32f, 1f),
+                () => session.SetStance(BoxingStance.Orthodox));
+            CreateButton(stanceRow.transform, "SOUTHPAW", new Vector2(0.34f, 0f), new Vector2(0.66f, 1f),
+                () => session.SetStance(BoxingStance.Southpaw));
+            stanceButton = CreateButton(stanceRow.transform, "ALTERNAR", new Vector2(0.68f, 0f), new Vector2(1f, 1f),
+                session.SwitchStance);
 
             var actionRow = CreatePanel(panel.transform, "Session Buttons",
                 new Vector2(0.04f, 0.015f), new Vector2(0.96f, 0.145f));
