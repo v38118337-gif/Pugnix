@@ -10,7 +10,7 @@
 
 ## Objetivo do STRIKON LIFE
 
-O STRIKON é, прежде de tudo, uma plataforma de bem-estar. Treinamento esportivo é uma das ferramentas disponíveis, não o propósito superior do produto. A prioridade é ajudar pessoas a construir hábitos sustentáveis, cuidar do corpo e da mente, melhorar a qualidade de vida e encontrar uma relação saudável com movimento, alimentação, descanso e autocuidado — sem assumir funções clínicas indevidas.
+O STRIKON é, antes de tudo, uma plataforma de bem-estar. Treinamento esportivo é uma das ferramentas disponíveis, não o propósito superior do produto. A prioridade é ajudar pessoas a construir hábitos sustentáveis, cuidar do corpo e da mente, melhorar a qualidade de vida e encontrar uma relação saudável com movimento, alimentação, descanso e autocuidado — sem assumir funções clínicas indevidas.
 
 A experiência deve ser útil mesmo para quem não pratica boxe, não busca hipertrofia e não tem objetivo estético. Objetivos de bem-estar podem incluir mais disposição, mobilidade, equilíbrio, coordenação, sono regular, alimentação mais consciente, hidratação, redução do sedentarismo, saúde social e consistência. Nenhuma dessas metas deve ser subordinada a ranking, aparência física ou competição.\n\nA evolução será gradual:
 1. Núcleo esportivo: treino, carga, pausas, recuperação percebida, sono, hidratação e educação de hábitos.
