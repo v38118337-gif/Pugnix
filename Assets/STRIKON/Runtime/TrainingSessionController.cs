@@ -40,10 +40,11 @@ namespace STRIKON
                 punchDetector.CandidateDetected -= OnPunchCandidate;
 
             cameraController = camera;
-            punchDetector = new PunchMotionDetector(HasConfiguredStance
-                ? BoxingStanceRules.GetLeadHand(activeStance)
-                : HandSide.Left);
-            punchDetector.CandidateDetected += OnPunchCandidate;
+            punchDetector = HasConfiguredStance
+                ? new PunchMotionDetector(BoxingStanceRules.GetLeadHand(activeStance))
+                : null;
+            if (punchDetector != null)
+                punchDetector.CandidateDetected += OnPunchCandidate;
             SetPoseSource(source);
 
             StatusChanged?.Invoke(HasConfiguredStance
@@ -60,14 +61,14 @@ namespace STRIKON
 
             activeStance = stance;
             if (punchDetector != null)
-                    punchDetector.Reset();
-
-            if (punchDetector != null && HasConfiguredStance)
-            {
                 punchDetector.CandidateDetected -= OnPunchCandidate;
-                punchDetector = new PunchMotionDetector(BoxingStanceRules.GetLeadHand(activeStance));
+
+            punchDetector = HasConfiguredStance
+                ? new PunchMotionDetector(BoxingStanceRules.GetLeadHand(activeStance))
+                : null;
+
+            if (punchDetector != null)
                 punchDetector.CandidateDetected += OnPunchCandidate;
-            }
 
             StatusChanged?.Invoke(HasConfiguredStance
                 ? "Base ativa: " + activeStance + ". Jab atribuído à mão " +
