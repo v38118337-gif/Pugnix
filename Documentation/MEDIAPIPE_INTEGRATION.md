@@ -12,6 +12,7 @@ Usar o **MediaPipeUnityPlugin v0.16.3** como integração Unity, isolado atrás 
 - O sample oficial deve ser executado antes de qualquer build de produção.
 - Android precisa incluir `libstdc++_shared.so` no APK (o README do plugin alerta para `DllNotFoundException` caso falte).
 - O plugin requer NDK >= 23 para o procedimento documentado de inclusão da biblioteca compartilhada.
+- O pacote Android prebuilt v0.16.3 consultado contém binários ARM64; não assumir compatibilidade com aparelhos Android somente 32-bit (armeabi-v7a). O MVP Android deve usar ARM64.
 - GPU não é suportada em Windows/macOS segundo a tabela do plugin. O STRIKON começa em CPU para reduzir variáveis e medir desempenho real no Android.
 
 ## Código já publicado no STRIKON
