@@ -11,8 +11,10 @@ O plano detalhado e os critérios de saída estão em [IMPLEMENTATION_MASTERPLAN
 - [x] Adapter IPoseSource / IMediaPipePoseRunner
 - [x] Runner Pose Landmarker v0.16.3 condicionado ao pacote e símbolo
 - [x] Instalador de cena para conectar runner e sessão
-- [ ] Executar testes de detector e mapper no Unity Editor
+- [x] Testes de lateralidade e casos de borda do mapper escritos
+- [ ] Executar testes de detector, mapper e lateralidade no Unity Editor
 - [x] Primeira tela mobile funcional gerada por script e ferramenta Editor para montar cena
+- [x] Fixar versão de referência Unity 6.3 LTS 6000.3.25f1 e documentar ambiente
 - [ ] Consolidar projeto Unity completo e reproduzível
 
 ## MVP 1 — aplicativo e câmera
