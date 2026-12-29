@@ -25,6 +25,8 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 | MediaPipe | Runner | 33 landmarks reais alimentam IPoseSource | NOT RUN |
 | MediaPipe | Modelo | Modelo Lite/Full carrega sem rede | NOT RUN |
 | Pose | Corpo inteiro | Inferência real e confiança | NOT RUN |
+| Pose | Corpo fora do quadro | UI informa que não detectou o corpo | NOT RUN |
+| Pose | Tracking interrompido | Estado de pose é limpo sem manter falso positivo | NOT RUN |
 | Pose | Oclusão | Métricas inconclusivas | NOT RUN |
 | Mapper | Índices anatômicos | Ombros, cotovelos, punhos e quadris corretos | NOT RUN |
 | Mapper | Confiança | Visibility/presence mapeados conservadoramente | NOT RUN |
