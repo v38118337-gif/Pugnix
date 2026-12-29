@@ -15,7 +15,9 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 | Câmera | Permissão concedida | Preview inicia/encerra | NOT RUN |
 | Câmera | Permissão negada | Explica e oferece retry | NOT RUN |
 | Câmera | Background/resume | Libera e recupera recursos | NOT RUN |
-| Câmera | Rotação | Preview e landmarks alinhados | NOT RUN |
+| Câmera | Rotação | Preview e landmarks alinhados nos quatro ângulos | NOT RUN |
+| Câmera | Frontal | Câmera frontal preferida; espelhamento só visual | NOT RUN |
+| Câmera | Transformação MediaPipe | ImageTransformationOptions corresponde ao preview | NOT RUN |
 | Espelhamento | Preview espelhado | Anatomia esquerda/direita invariável | NOT RUN |
 | MediaPipe | Importação | Pacote v0.16.3 e bibliotecas verificadas | BLOCKED |
 | MediaPipe | Assembly | STRIKON_MEDIAPIPE_PLUGIN compila com Mediapipe.Runtime | BLOCKED |
