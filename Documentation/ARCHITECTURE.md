@@ -46,3 +46,9 @@ Avaliar MediaPipe Tasks Pose Landmarker para Unity ou ponte nativa Android/iOS. 
 ## Avatar 3D
 
 Prefab humanoide independente, rig humanoide e Animator. Animações de guarda, jab, direto, esquiva e retorno à guarda devem ser revisadas por profissional. O avatar demonstra movimentos; não é a fonte da avaliação técnica.
+
+
+## Novo detector temporal de movimento (protótipo)
+O fluxo da sessão agora usa `PunchMotionDetector` para um candidato de golpe com uma mão anatômica por instância. Ele observa o ângulo ombro-cotovelo-punho, exige extensão e retorno, rejeita baixa confiança, timestamps repetidos/fora de ordem, gaps longos e ciclos curtos, e aplica cooldown. A base ativa seleciona a mão da frente e a troca de base recria o detector para descartar estado anterior.
+
+**Limite importante:** o ângulo é calculado no plano 2D da imagem. É um filtro inicial de movimento, não reconhecimento completo de jab, não mede profundidade do golpe e não avalia técnica, potência ou impacto. O provedor de pose real ainda não está conectado; portanto o app ainda não reconhece movimentos da câmera em tempo real.
