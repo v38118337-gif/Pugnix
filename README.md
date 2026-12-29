@@ -44,3 +44,8 @@ A compilação iOS exige macOS e Xcode. Android requer Android Build Support e S
 ## Segurança e privacidade
 
 Vídeo deve ser processado localmente por padrão. Não enviar nem armazenar vídeo sem consentimento explícito. O aplicativo não substitui supervisão profissional e não deve fazer diagnósticos médicos nem afirmar medições que a câmera não consegue sustentar.
+
+
+## Continuidade entre sessões
+
+O arquivo [CONTINUIDADE.md](CONTINUIDADE.md) é obrigatório para retomar o desenvolvimento após desligamento do computador, travamento do agente ou expiração da sessão. O Claude Code deve lê-lo no início e atualizá-lo durante o trabalho e antes de parar. Ele registra estado, branch, commit, testes, bloqueios e próxima ação. Commits frequentes continuam obrigatórios: o arquivo não recupera alterações locais que nunca foram salvas.
