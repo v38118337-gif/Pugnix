@@ -52,7 +52,7 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 ## Testes automatizados escritos
 
 - `PunchMotionDetectorTests.cs`: ciclo extensão/retorno, baixa confiança, timestamps duplicados/fora de ordem, gap longo e ausência de retorno. Todos NOT RUN.
-- `PunchRecognitionPipelineTests.cs`: mapeamento lead/rear em orthodox/southpaw, Jab-Cross e rejeição de intervalo excessivo. Todos NOT RUN.
+- `PunchRecognitionPipelineTests.cs`: mapeamento lead/rear em orthodox/southpaw, Jab-Cross, Cross-Jab e rejeição de intervalo excessivo. Todos NOT RUN.
 - `MediaPipePoseMapperTests.cs`: mapeamento anatômico, timestamp em milissegundos, confidence, landmarks ausentes, coordenadas não finitas, clamp e preservação de lateralidade. Todos NOT RUN.
 - `BoxingStanceRulesTests.cs`: mão dianteira/traseira em orthodox/southpaw, alternância e base não configurada. Todos NOT RUN.
 

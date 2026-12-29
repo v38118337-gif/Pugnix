@@ -195,3 +195,6 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - TrainingSessionController expõe contadores separados para Jab, Cross e combinações, além de eventos tipados. O evento legado JabHandDetected permanece.
 - Testes escritos em PunchRecognitionPipelineTests.cs: mapeamento orthodox, mapeamento southpaw, Jab-Cross e rejeição de sequência com intervalo excessivo. Testes Unity EditMode ainda NOT RUN; não há Unity Editor nesta sessão.
 - Próxima ação: importar MediaPipe completo no Unity 6.3 LTS 6000.3.25f1, compilar, executar EditMode e testar com dados de pose anotados antes de promover candidatos a golpes confirmados.
+
+- Teste adicional escrito para a ordem Cross-Jab (reverse combo); a suíte de pipeline cobre agora Jab-Cross, Cross-Jab, os dois mapas anatômicos e janela temporal. Ainda NOT RUN no Unity.
+- Documento de escopo criado em Documentation/PUNCH_RECOGNITION.md para registrar parâmetros, limitações e critérios de validação. Commit anterior: c951be4ba0280d902568707c7baa1cfce47f6512.

@@ -80,5 +80,21 @@ namespace STRIKON.Tests
 
             Assert.AreEqual(0, combinations);
         }
+
+        [Test]
+        public void RecognizesCrossJabInReverseOrder()
+        {
+            var pipeline = new PunchRecognitionPipeline(BoxingStance.Orthodox);
+            var combinations = new List<PunchCombination>();
+            pipeline.CombinationCandidateDetected += (combo, _) => combinations.Add(combo);
+
+            pipeline.Process(Frame(0.00, 90f, 90f));
+            pipeline.Process(Frame(0.10, 90f, 165f));
+            pipeline.Process(Frame(0.25, 90f, 110f));
+            pipeline.Process(Frame(0.45, 165f, 110f));
+            pipeline.Process(Frame(0.60, 110f, 110f));
+
+            CollectionAssert.AreEqual(new[] { PunchCombination.CrossJab }, combinations);
+        }
     }
 }
