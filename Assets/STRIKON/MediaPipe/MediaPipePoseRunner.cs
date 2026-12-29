@@ -29,11 +29,12 @@ namespace STRIKON.MediaPipe
         private Coroutine processingRoutine;
         private bool running;
         private long lastInferenceTimestampMilliseconds = -1;
+        private bool cameraIsFrontFacing;
 
         public bool IsRunning => running;
         public event Action<double, MediaPipeLandmarkSample[]> PoseResultReceived;
 
-        public bool Start(WebCamTexture cameraTexture)
+        public bool Start(WebCamTexture cameraTexture, bool isFrontFacing)
         {
             if (running)
                 return true;
@@ -49,6 +50,7 @@ namespace STRIKON.MediaPipe
 
             try
             {
+                cameraIsFrontFacing = isFrontFacing;
                 var options = new PoseLandmarkerOptions(
                     new Mediapipe.Tasks.Core.BaseOptions(
                         Mediapipe.Tasks.Core.BaseOptions.Delegate.CPU,
@@ -80,7 +82,6 @@ namespace STRIKON.MediaPipe
         private IEnumerator ProcessFrames(WebCamTexture cameraTexture)
         {
             var waitForEndOfFrame = new WaitForEndOfFrame();
-            var imageProcessingOptions = new Mediapipe.Tasks.Vision.Core.ImageProcessingOptions(rotationDegrees: 0);
             long minimumIntervalMilliseconds = Math.Max(1, 1000 / Mathf.Clamp(inferenceFramesPerSecond, 5, 30));
 
             while (running && cameraTexture != null && cameraTexture.isPlaying)
@@ -99,11 +100,17 @@ namespace STRIKON.MediaPipe
 
                 try
                 {
-                    // MediaPipe uses a top-left image origin; Unity texture data is bottom-left.
+                    var transformationOptions = ImageTransformationOptions.Build(
+                        shouldFlipHorizontally: cameraIsFrontFacing,
+                        isVerticallyFlipped: cameraTexture.videoVerticallyMirrored,
+                        rotation: (RotationAngle)cameraTexture.videoRotationAngle);
+                    var imageProcessingOptions = new Mediapipe.Tasks.Vision.Core.ImageProcessingOptions(
+                        rotationDegrees: (int)transformationOptions.rotationAngle);
+
                     textureFrame.ReadTextureOnCPU(
                         cameraTexture,
-                        flipHorizontally: false,
-                        flipVertically: true);
+                        transformationOptions.flipHorizontally,
+                        transformationOptions.flipVertically);
 
                     using (var image = textureFrame.BuildCPUImage())
                     {
@@ -180,6 +187,7 @@ namespace STRIKON.MediaPipe
             clock = null;
             result = default;
             lastInferenceTimestampMilliseconds = -1;
+            cameraIsFrontFacing = false;
         }
 
         private void OnDisable() => Stop();
