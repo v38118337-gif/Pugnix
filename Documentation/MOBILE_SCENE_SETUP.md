@@ -29,6 +29,6 @@ Se o assembly MediaPipe não estiver carregado, a cena ainda será criada com c�
 
 - O projeto ainda não foi aberto/compilado em Unity nesta sessão.
 - A interface é construída com uGUI e usa fontes padrão do Unity.
-- A câmera seleciona o primeiro dispositivo disponível; escolha de câmera frontal/traseira e orientação serão refinadas depois.
+- A câmera prefere o dispositivo frontal e usa o primeiro dispositivo como fallback. O preview aplica rotação e espelhamento de apresentação; a inferência usa o helper oficial de transformação do plugin. O alinhamento entre os dois ainda precisa ser testado em aparelho.
 - A contagem é de candidatos geométricos, não uma pontuação de técnica.
 - Modelo e binários nativos MediaPipe devem ser instalados separadamente conforme `MEDIAPIPE_INTEGRATION.md`.
