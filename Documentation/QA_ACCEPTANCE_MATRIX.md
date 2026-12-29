@@ -13,9 +13,10 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 | Câmera | Rotação | Preview e landmarks alinhados | NOT RUN |
 | Espelhamento | Preview espelhado | Anatomia esquerda/direita invariável | NOT RUN |
 | MediaPipe | Importação | Pacote v0.16.3 e bibliotecas verificadas | BLOCKED |
+| MediaPipe | Assembly | STRIKON_MEDIAPIPE_PLUGIN compila com Mediapipe.Runtime | BLOCKED |
 | MediaPipe | Sample Pose Landmarker | Sample oficial executa no Editor e Android | NOT RUN |
-| MediaPipe | Runner | 33 landmarks reais alimentam IPoseSource | BLOCKED |
-| MediaPipe | StreamingAssets | Modelo carrega no dispositivo sem rede | NOT RUN |
+| MediaPipe | Runner | 33 landmarks reais alimentam IPoseSource | NOT RUN |
+| MediaPipe | Modelo | Modelo Lite/Full carrega sem rede | NOT RUN |
 | Pose | Corpo inteiro | Inferência real e confiança | NOT RUN |
 | Pose | Oclusão | Métricas inconclusivas | NOT RUN |
 | Mapper | Índices anatômicos | Ombros, cotovelos, punhos e quadris corretos | NOT RUN |
