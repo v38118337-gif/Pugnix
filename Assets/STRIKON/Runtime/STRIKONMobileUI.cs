@@ -43,6 +43,7 @@ namespace STRIKON
             session.SessionChanged += Refresh;
             session.StatusChanged += SetStatus;
             session.JabHandDetected += OnJabDetected;
+            session.PoseFrameReceived += OnPoseFrame;
             SetStatus(session.CurrentStatus);
             Refresh();
         }
@@ -234,6 +235,13 @@ namespace STRIKON
             SetStatus("Movimento candidato detectado: mão " + hand + ". Ainda não é uma avaliação técnica.");
         }
 
+        private void OnPoseFrame(PoseFrame frame)
+        {
+            SetStatus(frame == null
+                ? "Corpo não detectado. Ajuste distância, iluminação e enquadramento."
+                : "Corpo detectado. Mantenha ombros, mãos e pés visíveis.");
+        }
+
         private static string FormatTime(float seconds)
         {
             int total = Mathf.Max(0, Mathf.FloorToInt(seconds));
@@ -246,6 +254,7 @@ namespace STRIKON
             session.SessionChanged -= Refresh;
             session.StatusChanged -= SetStatus;
             session.JabHandDetected -= OnJabDetected;
+            session.PoseFrameReceived -= OnPoseFrame;
             session.StopSession();
         }
     }
