@@ -26,9 +26,9 @@
 - [x] Prompt de execução autônoma criado.
 - [x] Matriz de QA criada.
 - [x] Regras de privacidade e limites de medição criadas.
-- [ ] Auditoria técnica completa do projeto e Git status pelo Claude Code.
+- [x] Auditoria parcial do núcleo e dos documentos pelo assistente GitHub em 2026-12-29.\n- [ ] Auditoria local completa do projeto e Git status pelo Claude Code.
 - [ ] Projeto Unity completo e reproduzível.
-- [ ] App mobile funcional, câmera e calibração.
+- [ ] App mobile funcional, câmera e calibração.\n- [x] Detector temporal experimental adicionado ao núcleo (ainda sem pose real).
 - [ ] Inferência real de pose integrada.
 - [ ] Análise temporal de golpes, treino e avaliação.
 - [ ] Histórico local, testes e builds móveis.
@@ -73,3 +73,14 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 
 ## Em andamento
 - Nenhuma implementação de código iniciada por esta preparação. Próxima ação: auditoria técnica completa no Claude Code.
+
+
+## Sessão adicional — 2026-12-29
+- Estado: IN PROGRESS.
+- Auditoria remota: revisados CLAUDE.md, README, continuidade, plano, QA, privacidade, arquitetura, roadmap, contratos de pose, detector antigo, câmera, controlador de sessão e assemblies.
+- Implementação: criado `Assets/STRIKON/Runtime/PunchMotionDetector.cs`; criado `Assets/STRIKON/Tests/PunchMotionDetectorTests.cs`; controlador de sessão alterado para usar o detector temporal e reinicializá-lo ao trocar a base.
+- Comportamentos cobertos por testes escritos: ciclo extensão/retorno, baixa confiança, timestamps duplicados/fora de ordem, gaps longos e extensão sem retorno.
+- Testes: NOT RUN. Não há Unity Editor/compilador Unity disponível nesta sessão; não declarar PASS.
+- Builds Android/iOS e teste em aparelho: NOT RUN.
+- Limitação principal: detector usa ângulo 2D; não existe provedor real de pose conectado, cenas Unity, UI ou build instalável.
+- Próxima ação exata: obter ambiente Unity e rodar EditMode tests; corrigir erros; depois consolidar projeto Unity e integrar MediaPipe com validação de licença/suporte.
