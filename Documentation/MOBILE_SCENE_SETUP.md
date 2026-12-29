@@ -8,7 +8,7 @@ O utilitário de Editor `Assets/STRIKON/Editor/STRIKONSceneSetupWindow.cs` adici
 - interface mobile gerada em runtime;
 - botões para iniciar/encerrar e alternar ortodoxa/southpaw;
 - preview da câmera;
-- timer, status e contagem de movimentos candidatos;
+- timer, status, estado de corpo detectado/não detectado e contagem de movimentos candidatos;
 - configuração de build settings com a cena.
 
 A interface é uma primeira fatia funcional, não o design final. Os movimentos são exibidos como candidatos experimentais, não como golpes validados.
