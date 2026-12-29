@@ -2,31 +2,42 @@
 
 ## Decisão técnica
 
-Usar o **MediaPipeUnityPlugin v0.16.3** como candidato de integração Unity, isolado atrás de `IMediaPipePoseRunner`. A página de releases consultada em 2026-12-29 identifica v0.16.3 como release mais recente disponível na consulta. O README do projeto declara Unity 2022.3 ou superior, MediaPipe 0.10.22 e suporte a Pose Landmarker em Android e iOS.
+Usar o **MediaPipeUnityPlugin v0.16.3** como integração Unity, isolado atrás de `IMediaPipePoseRunner`. A documentação oficial do plugin declara Unity 2022.3 ou superior, MediaPipe 0.10.22 e suporte a Pose Landmarker em Android e iOS.
 
 - Repositório: https://github.com/homuler/MediaPipeUnityPlugin
-- Release pin inicial: https://github.com/homuler/MediaPipeUnityPlugin/releases/tag/v0.16.3
-- Licença declarada pelo projeto: MIT (confirmar também avisos/licenças dos artefatos e modelos distribuídos no pacote antes da distribuição).
-- Não adicionar dependência Git URL ao manifest: o repositório fonte não inclui as bibliotecas nativas e modelos necessários.
-- Para dispositivos, usar o pacote de release `MediaPipeUnityPlugin-all.zip` ou `MediaPipeUnityPlugin-all-stripped.zip`, não apenas clonar o código-fonte.
-- O sample oficial deve ser executado antes de conectar o plugin ao app.
-- A documentação do plugin alerta que Android precisa incluir `libstdc++_shared.so` no APK.
-- Verificar o conteúdo do release escolhido para iOS. Releases anteriores registraram framework iOS ausente no unitypackage; preferir o pacote completo/tarball e inspecionar os binários antes de assumir suporte.
-- GPU não é suportada em Windows/macOS segundo a tabela do plugin. O desenvolvimento deve começar em CPU e medir latência/temperatura no aparelho Android real.
+- Release pin: https://github.com/homuler/MediaPipeUnityPlugin/releases/tag/v0.16.3
+- O README do plugin declara licença MIT para o projeto, mas também informa que alguns arquivos de terceiros têm outras licenças. Verificar os avisos de terceiros e a licença do modelo antes da distribuição.
+- Não adicionar o repositório-fonte como dependência UPM simples: o código-fonte não inclui todas as bibliotecas nativas e modelos.
+- Para dispositivos, baixar `MediaPipeUnityPlugin-all.zip` ou `MediaPipeUnityPlugin-all-stripped.zip`; o README recomenda o pacote completo para testar as cenas em dispositivos.
+- O sample oficial deve ser executado antes de qualquer build de produção.
+- Android precisa incluir `libstdc++_shared.so` no APK (o README do plugin alerta para `DllNotFoundException` caso falte).
+- O plugin requer NDK >= 23 para o procedimento documentado de inclusão da biblioteca compartilhada.
+- GPU não é suportada em Windows/macOS segundo a tabela do plugin. O STRIKON começa em CPU para reduzir variáveis e medir desempenho real no Android.
 
-## Arquitetura adicionada
+## Código já publicado no STRIKON
 
-`CameraPreviewController` fornece a `WebCamTexture`.
-Um runner concreto do plugin implementará `IMediaPipePoseRunner` e retornará os 33 landmarks.
-`MediaPipePoseSource` converte os resultados em `PoseFrame` e implementa `IManagedPoseSource`.
-`MediaPipePoseMapper` converte os índices anatômicos do MediaPipe para o esquema estável do STRIKON.
-`TrainingSessionController` inicia e encerra provedores gerenciados junto com a sessão.
+- `Assets/STRIKON/Runtime/MediaPipePoseMapper.cs`: mapeia os 33 landmarks MediaPipe para o schema anatômico interno.
+- `Assets/STRIKON/Runtime/MediaPipePoseSource.cs`: adapter de resultados para `IPoseSource`.
+- `Assets/STRIKON/MediaPipe/MediaPipePoseRunner.cs`: runner concreto para a API Tasks do plugin v0.16.3. Usa `PoseLandmarker` em modo VIDEO, CPU, `TextureFrame.ReadTextureOnCPU`, `TryDetectForVideo` e os 33 landmarks normalizados. Limita a inferência a 15 FPS por padrão, configurável no Inspector.
+- `Assets/STRIKON/MediaPipe/MediaPipePoseSourceInstaller.cs`: conecta o runner ao controlador de sessão.
+- `Assets/STRIKON/MediaPipe/STRIKON.MediaPipe.asmdef`: mantém a referência ao assembly `Mediapipe.Runtime` isolada e condicionada ao símbolo `STRIKON_MEDIAPIPE_PLUGIN`.
 
-O núcleo não importa namespaces do MediaPipe. Isso permite trocar a biblioteca ou implementar outra fonte de pose sem alterar o detector e a camada de treino.
+O runner fica em uma assembly separada. Sem o símbolo `STRIKON_MEDIAPIPE_PLUGIN`, o núcleo STRIKON não depende do pacote MediaPipe. Depois de importar o pacote, adicionar esse símbolo em **Project Settings → Player → Scripting Define Symbols** para cada plataforma que será compilada.
 
-## Mapeamento
+## Configuração após importar o pacote
 
-MediaPipe Pose usa 33 landmarks. O mapper usa a ordem oficial 0–32 e preserva a identidade anatômica esquerda/direita. O esquema STRIKON mantém os oito ordinais originais no início para não quebrar o detector existente e acrescenta os 25 pontos restantes.
+1. Criar/abrir o projeto em Unity 2022.3+.
+2. Baixar e importar o release completo v0.16.3; conferir bibliotecas nativas e avisos de licença.
+3. Adicionar `STRIKON_MEDIAPIPE_PLUGIN` em Scripting Define Symbols.
+4. Colocar o modelo oficial `pose_landmarker_lite.bytes` ou `pose_landmarker_full.bytes` em `Assets` e atribuí-lo ao campo **Model Asset** de `MediaPipePoseRunner`. Para a primeira execução mobile, começar com o modelo Lite em CPU e comparar Full após medir desempenho.
+5. Adicionar `MediaPipePoseRunner` a um GameObject e atribuir o modelo no Inspector.
+6. Adicionar `MediaPipePoseSourceInstaller` à cena e atribuir `TrainingSessionController` e `MediaPipePoseRunner`.
+7. Executar primeiro a cena sample oficial Pose Landmarker em CPU; depois testar o runner STRIKON em Android.
+8. Verificar `libstdc++_shared.so`, ARM64, permissões, rotação, orientação, espelhamento, liberação de recursos e estabilidade térmica.
+
+## Mapeamento anatômico
+
+MediaPipe Pose usa 33 landmarks. O mapper usa a ordem oficial 0–32 e preserva a identidade anatômica esquerda/direita. O schema STRIKON mantém os oito ordinais originais no início para não quebrar o detector existente e acrescenta os 25 pontos restantes.
 
 | STRIKON | Índice MediaPipe |
 |---|---:|
@@ -40,29 +51,26 @@ MediaPipe Pose usa 33 landmarks. O mapper usa a ordem oficial 0–32 e preserva 
 | LeftHeel / RightHeel | 29 / 30 |
 | LeftFootIndex / RightFootIndex | 31 / 32 |
 
-Os demais pontos de face e mão também são preservados pelo mapper. A coordenada X/Y é mantida normalizada; Z não é usada pelo detector 2D atual. Não espelhar coordenadas na camada anatômica. Espelhamento é apenas apresentação do preview.
+Os demais pontos de face e mão também são preservados. A coordenada X/Y é mantida normalizada; Z é preservada apenas no sample intermediário, pois o detector atual é 2D. Não espelhar coordenadas na camada anatômica. Espelhamento é apenas apresentação do preview.
 
-A confiança do ponto é o menor valor disponível entre visibility e presence. Se o tipo de resultado não expuser nenhum dos dois, o ponto recebe confiança zero até que o runner implemente uma política explícita e documentada. Não inventar confiança a partir de coordenadas.
+A confiança do ponto é o menor valor disponível entre visibility e presence. Se ambos estiverem ausentes, confiança zero. O runner consome o primeiro corpo detectado (configuração numPoses=1).
 
-## Próxima etapa bloqueada pelo pacote nativo
+## Limitações ainda não validadas
 
-O repositório atual não contém o projeto Unity completo, o pacote MediaPipe, os modelos, nem os binários nativos. Portanto esta entrega prepara e testa a fronteira e o mapeamento, mas **não é ainda inferência MediaPipe em execução**. Para finalizar o runner concreto:
-
-1. Criar/abrir o projeto em Unity 2022.3+.
-2. Baixar o release v0.16.3 completo do repositório oficial e verificar checksums/conteúdo/licenças.
-3. Importar o pacote e executar o sample Pose Landmarker em CPU no Editor e em Android.
-4. Inspecionar a assinatura exata da API Tasks incluída no pacote e implementar `IMediaPipePoseRunner` com `RunningMode.VIDEO`, timestamp monotônico e descarte de frames antigos.
-5. Colocar o modelo licenciado em StreamingAssets e validar o carregamento em dispositivo.
-6. Verificar `libstdc++_shared.so`, ARM64, permissões, orientação, rotação e espelhamento.
-7. Só então marcar inferência real como integrada e medir FPS, latência, memória e temperatura.
+- O runner usa leitura CPU da textura e inferência síncrona; pode causar queda de FPS ou aquecimento. O limite padrão de 15 inferências/s é apenas um controle inicial, não um benchmark.
+- A orientação da câmera, rotação do dispositivo e eventual espelhamento do sensor ainda precisam ser calibrados e validados em aparelho. O runner aplica a inversão vertical descrita no tutorial do plugin; não faz rotação automática nem espelhamento horizontal.
+- O modelo deve estar atribuído no Inspector. O arquivo do modelo não foi copiado para o repositório.
+- O projeto atual ainda não contém o pacote prebuilt, o modelo nem os binários nativos.
+- Não há confirmação de compilação Unity ou execução em aparelho nesta sessão.
 
 ## Privacidade
 
-Frames são enviados apenas ao runner local em memória. Não persistir nem enviar vídeo ou landmarks para rede. O runner deve liberar imagens, texturas e recursos nativos ao parar, e limitar a fila a um frame pendente para evitar latência crescente.
+Frames são processados localmente em memória. Não persistir nem enviar vídeo ou landmarks para rede. O runner não grava vídeo. Recursos nativos, textura e cronômetro são liberados ao parar a sessão. Os eventos de pose são emitidos na thread principal do Unity.
 
 ## Validação pendente
 
 - EditMode tests do mapper: escritos, NOT RUN.
-- Runner nativo MediaPipe: BLOCKED até importar pacote de release e inspecionar a API concreta.
-- Android sample/build/aparelho: NOT RUN.
+- Compilação da assembly `STRIKON.MediaPipe`: BLOCKED até importar o pacote e definir o símbolo.
+- Sample Pose Landmarker oficial: NOT RUN.
+- Android build e teste em aparelho: NOT RUN.
 - iOS/Xcode: NOT RUN; requer macOS/Xcode.
