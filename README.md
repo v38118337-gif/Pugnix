@@ -1,4 +1,4 @@
-# STRIKON — PUGNIX
+# STRIKON — PUGNIX\n\n**Plataforma de bem-estar em primeiro lugar.** Treinamento, boxe e RPG são ferramentas opcionais dentro de uma jornada mais ampla de saúde cotidiana, hábitos sustentáveis, movimento acessível, alimentação educativa, sono, hidratação, recuperação e qualidade de vida. Segurança, autonomia e conformidade vêm antes de desempenho, estética ou engajamento.
 
 Aplicativo multiplataforma de treinamento de boxe com análise corporal por câmera. Nome do produto provisório: **STRIKON**. Repositório: **Pugnix**.
 
