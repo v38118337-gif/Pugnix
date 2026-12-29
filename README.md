@@ -32,7 +32,7 @@ A decisão, configuração e validação estão em [Documentação da integraç�
 
 ## Começar
 
-O repositório ainda precisa ser consolidado como um projeto Unity completo. Não presuma que basta abrir a pasta atual no Unity. A compilação iOS exige macOS e Xcode. Android requer Android Build Support e SDK/NDK compatíveis.
+A primeira cena pode ser gerada pelo menu **STRIKON → Setup Training Scene** dentro do Unity. Consulte [MOBILE_SCENE_SETUP.md](Documentation/MOBILE_SCENE_SETUP.md). O repositório ainda precisa ser consolidado como um projeto Unity completo. Não presuma que basta abrir a pasta atual no Unity. A compilação iOS exige macOS e Xcode. Android requer Android Build Support e SDK/NDK compatíveis.
 
 ## Documentação
 
