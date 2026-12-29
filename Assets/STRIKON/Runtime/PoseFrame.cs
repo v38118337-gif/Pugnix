@@ -5,8 +5,15 @@ namespace STRIKON
 {
     public enum BodyLandmark
     {
+        // Keep these first eight ordinals stable: PunchMotionDetector depends on them.
         LeftShoulder, RightShoulder, LeftElbow, RightElbow,
-        LeftWrist, RightWrist, LeftHip, RightHip
+        LeftWrist, RightWrist, LeftHip, RightHip,
+        Nose, LeftEyeInner, LeftEye, LeftEyeOuter,
+        RightEyeInner, RightEye, RightEyeOuter, LeftEar, RightEar,
+        MouthLeft, MouthRight, LeftPinky, RightPinky,
+        LeftIndex, RightIndex, LeftThumb, RightThumb,
+        LeftKnee, RightKnee, LeftAnkle, RightAnkle,
+        LeftHeel, RightHeel, LeftFootIndex, RightFootIndex
     }
 
     [Serializable]
