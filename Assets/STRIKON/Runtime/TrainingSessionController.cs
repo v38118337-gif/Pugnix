@@ -13,14 +13,20 @@ namespace STRIKON
         private float elapsedSeconds;
         private int jabCandidates;
         private bool active;
+        private BoxingStance activeStance = BoxingStance.Unconfigured;
+        private HandSide lastJabHand;
 
         public bool IsActive => active;
         public bool IsStarting => startupRoutine != null;
         public float ElapsedSeconds => elapsedSeconds;
         public int JabCandidates => jabCandidates;
+        public BoxingStance ActiveStance => activeStance;
+        public HandSide LastJabHand => lastJabHand;
+        public bool HasConfiguredStance => activeStance != BoxingStance.Unconfigured;
 
         public event Action SessionChanged;
         public event Action<string> StatusChanged;
+        public event Action<HandSide> JabHandDetected;
 
         public void Initialize(CameraPreviewController camera, IPoseSource source = null)
         {
@@ -31,14 +37,45 @@ namespace STRIKON
                 poseSource.PoseReceived -= SubmitPoseFrame;
 
             if (jabDetector != null)
-                jabDetector.JabCandidateDetected -= OnJabCandidate;
+                jabDetector.HandJabCandidateDetected -= OnJabCandidate;
 
             cameraController = camera;
             jabDetector = new JabDetector();
-            jabDetector.JabCandidateDetected += OnJabCandidate;
+            jabDetector.HandJabCandidateDetected += OnJabCandidate;
             SetPoseSource(source);
 
-            StatusChanged?.Invoke("Pronto. Inicie uma sessão para solicitar acesso à câmera.");
+            StatusChanged?.Invoke(HasConfiguredStance
+                ? "Pronto. Base " + activeStance + " selecionada."
+                : "Selecione sua base de luta antes de iniciar a análise.");
+        }
+
+        public void SetStance(BoxingStance stance)
+        {
+            if (stance != BoxingStance.Orthodox &&
+                stance != BoxingStance.Southpaw &&
+                stance != BoxingStance.Unconfigured)
+                throw new ArgumentOutOfRangeException(nameof(stance));
+
+            activeStance = stance;
+            if (jabDetector != null)
+                jabDetector.Reset();
+
+            StatusChanged?.Invoke(HasConfiguredStance
+                ? "Base ativa: " + activeStance + ". Jab atribuído à mão " +
+                  BoxingStanceRules.GetLeadHand(activeStance) + "."
+                : "Base não configurada. A análise de golpes está pausada.");
+            SessionChanged?.Invoke();
+        }
+
+        public void SwitchStance()
+        {
+            if (!HasConfiguredStance)
+            {
+                StatusChanged?.Invoke("Selecione ortodoxa ou southpaw antes de alternar.");
+                return;
+            }
+
+            SetStance(BoxingStanceRules.Toggle(activeStance));
         }
 
         public void SetPoseSource(IPoseSource source)
@@ -74,12 +111,17 @@ namespace STRIKON
             if (active || startupRoutine != null || cameraController == null)
                 return;
 
+            if (!HasConfiguredStance)
+            {
+                StatusChanged?.Invoke("Selecione sua base (ortodoxa ou southpaw) antes de iniciar.");
+                return;
+            }
+
             startupRoutine = StartCoroutine(StartCameraAndSession());
         }
 
         private IEnumerator StartCameraAndSession()
         {
-            // Ensure StartCoroutine assigns startupRoutine before this routine can finish.
             yield return null;
             StatusChanged?.Invoke("Solicitando permissão da câmera...");
             yield return cameraController.StartCamera();
@@ -128,14 +170,16 @@ namespace STRIKON
 
         public void SubmitPoseFrame(PoseFrame frame)
         {
-            if (active && frame != null && jabDetector != null)
-                jabDetector.Process(frame);
+            if (active && HasConfiguredStance && frame != null && jabDetector != null)
+                jabDetector.Process(frame, BoxingStanceRules.GetLeadHand(activeStance));
         }
 
-        private void OnJabCandidate()
+        private void OnJabCandidate(HandSide hand)
         {
             if (!active) return;
+            lastJabHand = hand;
             jabCandidates++;
+            JabHandDetected?.Invoke(hand);
             SessionChanged?.Invoke();
         }
 
@@ -145,7 +189,7 @@ namespace STRIKON
                 poseSource.PoseReceived -= SubmitPoseFrame;
 
             if (jabDetector != null)
-                jabDetector.JabCandidateDetected -= OnJabCandidate;
+                jabDetector.HandJabCandidateDetected -= OnJabCandidate;
 
             StopSession();
         }
