@@ -12,8 +12,14 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 | Câmera | Background/resume | Libera e recupera recursos | NOT RUN |
 | Câmera | Rotação | Preview e landmarks alinhados | NOT RUN |
 | Espelhamento | Preview espelhado | Anatomia esquerda/direita invariável | NOT RUN |
+| MediaPipe | Importação | Pacote v0.16.3 e bibliotecas verificadas | BLOCKED |
+| MediaPipe | Sample Pose Landmarker | Sample oficial executa no Editor e Android | NOT RUN |
+| MediaPipe | Runner | 33 landmarks reais alimentam IPoseSource | BLOCKED |
+| MediaPipe | StreamingAssets | Modelo carrega no dispositivo sem rede | NOT RUN |
 | Pose | Corpo inteiro | Inferência real e confiança | NOT RUN |
 | Pose | Oclusão | Métricas inconclusivas | NOT RUN |
+| Mapper | Índices anatômicos | Ombros, cotovelos, punhos e quadris corretos | NOT RUN |
+| Mapper | Confiança | Visibility/presence mapeados conservadoramente | NOT RUN |
 | Base | Orthodox | Jab lead é mão esquerda | NOT RUN |
 | Base | Southpaw | Jab lead é mão direita | NOT RUN |
 | Base | Switch | Troca papel, não anatomia | NOT RUN |
@@ -21,7 +27,7 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 | Jab | Jitter/duplicatas | Não gera golpes falsos repetidos | NOT RUN |
 | Jab | Mão fora do quadro | Não atribui golpe errado | NOT RUN |
 | Treino | Sequências | No máximo um cue ativo | NOT RUN |
-| Treino | Stop/restart | Cues antigos cancelados | NOT RUN |
+| Treino | Stop/restart | Provedor e câmera encerram sem recursos presos | NOT RUN |
 | UX | Feedback | Não cobre atleta/alvo/preview | NOT RUN |
 | Avaliação | Poucas amostras | Dados insuficientes, sem superestimar | NOT RUN |
 | Avaliação | Lateral | Solicita reposicionamento e recalibração | NOT RUN |
@@ -31,22 +37,16 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 | Privacidade | Sessão padrão | Vídeo não enviado/persistido | NOT RUN |
 | Desempenho | Sessão prolongada | FPS/latência/memória/temperatura registrados | NOT RUN |
 
+## Testes automatizados escritos
+
+- `PunchMotionDetectorTests.cs`: ciclo extensão/retorno, baixa confiança, timestamps duplicados/fora de ordem, gap longo e ausência de retorno. Todos NOT RUN.
+- `MediaPipePoseMapperTests.cs`: mapeamento anatômico, timestamp em milissegundos, confidence, landmarks ausentes e preservação de lateralidade. Todos NOT RUN.
+
 ## Evidência mínima
+
 - Data/hora e commit SHA.
 - Unity Editor e pacote/modelo.
 - Dispositivo, SO e arquitetura.
 - Comando executado e resultado completo.
 - Logs ou captura sem dados pessoais.
 - Limitações observadas.
-
-
-## Detector temporal experimental — casos automatizados escritos
-Os testes abaixo foram adicionados em `Assets/STRIKON/Tests/PunchMotionDetectorTests.cs`. Todos permanecem **NOT RUN** até execução real no Unity Test Runner.
-
-| Caso | Critério | Estado |
-|---|---|---|
-| Extensão e retorno | Um ciclo válido emite um candidato | NOT RUN |
-| Confiança baixa | Landmark abaixo do limiar interrompe o ciclo | NOT RUN |
-| Timestamp repetido/fora de ordem | Não emite candidato usando sequência inválida | NOT RUN |
-| Gap longo | Não conecta extensão e retorno separados por perda de tracking | NOT RUN |
-| Sem retorno | Extensão isolada não conta como golpe | NOT RUN |
