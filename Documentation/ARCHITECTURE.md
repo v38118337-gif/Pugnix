@@ -76,3 +76,8 @@ Planos alimentares individualizados, dietoterapia e suplementação individualiz
 O Recovery Lock é um mecanismo esportivo de gestão de carga e descanso, não uma avaliação médica de aptidão ou recuperação clínica. Não usar relatos de dor para diagnosticar ou prescrever exercícios terapêuticos. Funções com finalidade médica exigem análise regulatória específica antes de serem oferecidas.
 
 Dados de saúde são sensíveis: local-first, minimização, consentimento específico quando aplicável, criptografia, transparência, exportação e exclusão. A IA pode organizar e explicar conteúdo revisado, mas não se apresenta como profissional de saúde. Consulte `Documentation/STRIKON_LIFE.md`.
+
+
+## Princípio de produto: bem-estar primeiro
+
+O STRIKON deve ser projetado como plataforma de bem-estar, não apenas como app de boxe/fitness. Treino é um módulo entre outros. A jornada deve oferecer valor a pessoas cujo objetivo seja qualidade de vida, mobilidade, equilíbrio, coordenação, sono, hidratação, alimentação educativa, recuperação, hábitos e bem-estar mental não clínico. A gamificação e o coach nunca podem incentivar excesso, restrição alimentar, desidratação, ignorar dor ou sacrificar descanso. A prioridade é autonomia e segurança, não engajamento a qualquer custo. Limites regulatórios detalhados em `Documentation/STRIKON_LIFE.md`.
