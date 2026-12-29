@@ -74,6 +74,8 @@ namespace STRIKON.MediaPipe
             catch (Exception exception)
             {
                 Debug.LogError("STRIKON MediaPipe: falha ao iniciar Pose Landmarker: " + exception);
+                running = false;
+                processingRoutine = null;
                 ReleaseResources();
                 return false;
             }
@@ -166,13 +168,23 @@ namespace STRIKON.MediaPipe
 
         public void Stop()
         {
+            bool wasRunning = running;
             running = false;
             if (processingRoutine != null)
             {
                 StopCoroutine(processingRoutine);
                 processingRoutine = null;
             }
-            ReleaseResources();
+
+            try
+            {
+                if (wasRunning)
+                    PoseResultReceived?.Invoke(clock != null ? clock.ElapsedMilliseconds : 0d, null);
+            }
+            finally
+            {
+                ReleaseResources();
+            }
         }
 
         private void ReleaseResources()
