@@ -48,3 +48,18 @@ A decisão, versão candidata, requisitos de pacote nativo, modelo, Android/iOS 
 ## Avatar 3D
 
 Prefab humanoide independente, rig humanoide e Animator. Animações devem ser revisadas por profissional. O avatar demonstra movimentos; não é a fonte da avaliação técnica.
+
+
+## Onboarding, personalização e jornada do atleta
+
+O questionário inicial é o orquestrador das decisões de produto. Ele gera um perfil explícito e versionado antes de definir treinador, visualizações, avaliação e plano:
+
+AthleteProfile → GoalProfile + SafetyAdaptationProfile → CoachPersonaProfile + AthleteVisualProfile → AssessmentPlanGenerator → TrainingPlanGenerator → ProgressionEngine.
+
+As respostas condicionais determinam quais perguntas e testes são relevantes. O atleta revisa e corrige o resumo antes da avaliação. Preferências e restrições declaradas não podem ser sobrescritas silenciosamente por inferências. A especificação completa está em Documentation/ONBOARDING_AND_PERSONALIZATION.md.
+
+O perfil visual mantém dois elementos separados: avatar humanoide RPG evolutivo e referência física aspiracional escolhida/configurada pelo atleta. A referência não é previsão corporal nem promessa de resultado; não requer foto e pode ser ocultada/editada.
+
+A personalidade do coach é adaptativa, mas parte das preferências declaradas no onboarding. Frequência de falas, tom e nível de exigência devem respeitar o contexto e as regras de segurança. O ritual de início usa objetivos e experiência declarados; o encerramento pergunta como o atleta se sente e resume apenas dados válidos da sessão e do histórico. Sem dados confiáveis, declara insuficiência em vez de inventar progresso.
+
+O onboarding também gera uma avaliação bodyweight-first: sem máquinas, pesos ou acessórios obrigatórios. Testes são selecionados conforme experiência, disponibilidade e adaptações declaradas. A câmera não pode ser usada para inferir massa muscular, gordura corporal, força máxima, VO2 ou diagnóstico.
