@@ -27,6 +27,7 @@ namespace STRIKON
         private double lastCandidateAt = double.NegativeInfinity;
 
         public event Action<HandSide> CandidateDetected;
+        public event Action<HandSide, double> CandidateDetectedAt;
 
         public PunchMotionDetector(
             HandSide hand,
@@ -126,6 +127,7 @@ namespace STRIKON
 
                 lastCandidateAt = frame.TimestampSeconds;
                 CandidateDetected?.Invoke(hand);
+                CandidateDetectedAt?.Invoke(hand, frame.TimestampSeconds);
             }
         }
 

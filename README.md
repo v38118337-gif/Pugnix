@@ -4,7 +4,7 @@ Aplicativo multiplataforma de treinamento de boxe com análise corporal por câm
 
 ## Estado atual
 
-O núcleo contém contrato de pose, preview de câmera, controle de sessão, detector temporal experimental, mapper dos 33 landmarks MediaPipe, adapter e runner concreto condicionado à importação do plugin. A primeira UI também exibe o estado de corpo detectado/não detectado. O runner já usa a API Tasks do homuler v0.16.3 em modo VIDEO/CPU e consome uma textura da câmera. **Ainda não foi compilado nem executado**, pois o pacote nativo, o modelo e o ambiente Unity não estão no repositório/sessão. A primeira tela mobile e um utilitário de criação de cena também foram adicionados. O projeto Unity completo, compilação e builds móveis ainda permanecem pendentes.
+O núcleo contém contrato de pose, preview de câmera, controle de sessão, pipeline experimental de candidatos Jab/Cross para ambas as mãos e combinações Jab-Cross/Cross-Jab, mapper dos 33 landmarks MediaPipe, adapter e runner concreto condicionado à importação do plugin. A primeira UI também exibe o estado de corpo detectado/não detectado. O runner já usa a API Tasks do homuler v0.16.3 em modo VIDEO/CPU e consome uma textura da câmera. **Ainda não foi compilado nem executado**, pois o pacote nativo, o modelo e o ambiente Unity não estão no repositório/sessão. A primeira tela mobile e um utilitário de criação de cena também foram adicionados. O projeto Unity completo, compilação e builds móveis ainda permanecem pendentes.
 
 **Não conte golpes nem atribua notas técnicas sem inferência real validada.** A heurística atual é experimental e não substitui avaliação de treinador.
 
@@ -53,8 +53,8 @@ Vídeo deve ser processado localmente por padrão. Não enviar nem armazenar ví
 
 
 ## Cobertura de reconhecimento atual — 29/12/2026
-- `TrainingSessionController` conecta atualmente apenas o detector da mão líder e conta candidatos a jab.
-- `PunchMotionDetector` aceita qualquer mão anatômica, mas a mão traseira/cross e o rastreamento de combinações ainda não estão conectados ao fluxo de sessão.
+- `TrainingSessionController` conecta detectores independentes para mão dianteira (Jab) e traseira (Cross), conforme Orthodox/Southpaw.
+- `PunchRecognitionPipeline` identifica sequências candidatas Jab-Cross/Cross-Jab dentro de 1,2 s; são candidatos geométricos, não confirmação de golpe ou impacto.
 - Orthodox e Southpaw são selecionados e alternados manualmente; `Switch` significa alternância manual, não uma terceira base nem detecção automática.
 - A heurística usa ângulo 2D de ombro-cotovelo-punho e ciclo de extensão/retorno. Não mede potência, velocidade real do punho, impacto ou qualidade técnica.
 - O ajuste de ciclo de vida do runner MediaPipe está no commit `8306ab0fbedc7c59bef169f858bc737a01d1c453`; compilação Unity, EditMode e teste físico ainda não foram executados.

@@ -8,7 +8,7 @@ namespace STRIKON
     {
         private CameraPreviewController cameraController;
         private IPoseSource poseSource;
-        private PunchMotionDetector punchDetector;
+        private PunchRecognitionPipeline recognitionPipeline;
         private Coroutine startupRoutine;
         private float elapsedSeconds;
         private int jabCandidates;
@@ -20,6 +20,9 @@ namespace STRIKON
         public bool IsStarting => startupRoutine != null;
         public float ElapsedSeconds => elapsedSeconds;
         public int JabCandidates => jabCandidates;
+        public int CrossCandidates { get; private set; }
+        public int CombinationCandidates { get; private set; }
+        public PunchType LastPunchType { get; private set; }
         public BoxingStance ActiveStance => activeStance;
         public HandSide LastJabHand => lastJabHand;
         public bool HasConfiguredStance => activeStance != BoxingStance.Unconfigured;
@@ -28,6 +31,9 @@ namespace STRIKON
         public event Action SessionChanged;
         public event Action<string> StatusChanged;
         public event Action<HandSide> JabHandDetected;
+        public event Action<HandSide> CrossHandDetected;
+        public event Action<PunchType, HandSide, double> PunchCandidateDetected;
+        public event Action<PunchCombination, double> CombinationCandidateDetected;
         public event Action<PoseFrame> PoseFrameReceived;
 
         public void Initialize(CameraPreviewController camera, IPoseSource source = null)
@@ -38,15 +44,8 @@ namespace STRIKON
             if (poseSource != null)
                 poseSource.PoseReceived -= SubmitPoseFrame;
 
-            if (punchDetector != null)
-                punchDetector.CandidateDetected -= OnPunchCandidate;
-
             cameraController = camera;
-            punchDetector = HasConfiguredStance
-                ? new PunchMotionDetector(BoxingStanceRules.GetLeadHand(activeStance))
-                : null;
-            if (punchDetector != null)
-                punchDetector.CandidateDetected += OnPunchCandidate;
+            ConfigureRecognitionPipeline();
             SetPoseSource(source);
 
             PublishStatus(HasConfiguredStance
@@ -62,15 +61,7 @@ namespace STRIKON
                 throw new ArgumentOutOfRangeException(nameof(stance));
 
             activeStance = stance;
-            if (punchDetector != null)
-                punchDetector.CandidateDetected -= OnPunchCandidate;
-
-            punchDetector = HasConfiguredStance
-                ? new PunchMotionDetector(BoxingStanceRules.GetLeadHand(activeStance))
-                : null;
-
-            if (punchDetector != null)
-                punchDetector.CandidateDetected += OnPunchCandidate;
+            ConfigureRecognitionPipeline();
 
             PublishStatus(HasConfiguredStance
                 ? "Base ativa: " + activeStance + ". Jab atribuído à mão " +
@@ -161,8 +152,11 @@ namespace STRIKON
 
             elapsedSeconds = 0f;
             jabCandidates = 0;
-            if (punchDetector != null)
-                punchDetector.Reset();
+            if (recognitionPipeline != null)
+                recognitionPipeline.Reset();
+            CrossCandidates = 0;
+            CombinationCandidates = 0;
+            LastPunchType = default;
             active = true;
             startupRoutine = null;
 
@@ -226,16 +220,55 @@ namespace STRIKON
             if (!active) return;
 
             PoseFrameReceived?.Invoke(frame);
-            if (HasConfiguredStance && frame != null && punchDetector != null)
-                punchDetector.Process(frame);
+            if (HasConfiguredStance && frame != null && recognitionPipeline != null)
+                recognitionPipeline.Process(frame);
         }
 
-        private void OnPunchCandidate(HandSide hand)
+        private void ConfigureRecognitionPipeline()
+        {
+            if (recognitionPipeline != null)
+            {
+                recognitionPipeline.PunchCandidateDetected -= OnPunchCandidate;
+                recognitionPipeline.CombinationCandidateDetected -= OnCombinationCandidate;
+            }
+
+            recognitionPipeline = HasConfiguredStance
+                ? new PunchRecognitionPipeline(activeStance)
+                : null;
+
+            if (recognitionPipeline != null)
+            {
+                recognitionPipeline.PunchCandidateDetected += OnPunchCandidate;
+                recognitionPipeline.CombinationCandidateDetected += OnCombinationCandidate;
+            }
+        }
+
+        private void OnPunchCandidate(PunchType type, HandSide hand, double timestampSeconds)
         {
             if (!active) return;
-            lastJabHand = hand;
-            jabCandidates++;
-            JabHandDetected?.Invoke(hand);
+
+            LastPunchType = type;
+            if (type == PunchType.Jab)
+            {
+                lastJabHand = hand;
+                jabCandidates++;
+                JabHandDetected?.Invoke(hand);
+            }
+            else
+            {
+                CrossCandidates++;
+                CrossHandDetected?.Invoke(hand);
+            }
+
+            PunchCandidateDetected?.Invoke(type, hand, timestampSeconds);
+            SessionChanged?.Invoke();
+        }
+
+        private void OnCombinationCandidate(PunchCombination combination, double timestampSeconds)
+        {
+            if (!active) return;
+            CombinationCandidates++;
+            CombinationCandidateDetected?.Invoke(combination, timestampSeconds);
             SessionChanged?.Invoke();
         }
 
@@ -244,8 +277,11 @@ namespace STRIKON
             if (poseSource != null)
                 poseSource.PoseReceived -= SubmitPoseFrame;
 
-            if (punchDetector != null)
-                punchDetector.CandidateDetected -= OnPunchCandidate;
+            if (recognitionPipeline != null)
+            {
+                recognitionPipeline.PunchCandidateDetected -= OnPunchCandidate;
+                recognitionPipeline.CombinationCandidateDetected -= OnCombinationCandidate;
+            }
 
             StopSession();
         }

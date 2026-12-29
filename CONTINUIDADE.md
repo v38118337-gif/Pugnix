@@ -187,3 +187,11 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - `SwitchStance()` alterna manualmente Orthodox ↔ Southpaw; não existe classificação automática de base nem um modo `Switch` autônomo.
 - Os eventos representam candidatos geométricos de extensão/retorno do cotovelo, não validação de técnica, potência, velocidade do punho ou impacto.
 - Próxima implementação segura: dois detectores independentes (lead/rear), classificação de candidatos jab/cross pela base ativa, rastreador temporal de combinações e testes EditMode. Só avançar após Unity/MediaPipe compilarem e os testes serem executados.
+
+
+## Implementação de reconhecimento lead/rear — 29/12/2026
+- Estado: IMPLEMENTED, NOT RUN. Adicionado PunchRecognitionPipeline com detectores independentes para mão dianteira e traseira. Orthodox mapeia esquerda=Jab/direita=Cross; Southpaw mapeia direita=Jab/esquerda=Cross; anatomia dos landmarks permanece inalterada.
+- Adicionado PunchCombinationTracker: reconhece apenas a ordem temporal de dois candidatos alternados (Jab-Cross/Cross-Jab) dentro de 1,2 s. Não representa confirmação de impacto, técnica ou qualidade.
+- TrainingSessionController expõe contadores separados para Jab, Cross e combinações, além de eventos tipados. O evento legado JabHandDetected permanece.
+- Testes escritos em PunchRecognitionPipelineTests.cs: mapeamento orthodox, mapeamento southpaw, Jab-Cross e rejeição de sequência com intervalo excessivo. Testes Unity EditMode ainda NOT RUN; não há Unity Editor nesta sessão.
+- Próxima ação: importar MediaPipe completo no Unity 6.3 LTS 6000.3.25f1, compilar, executar EditMode e testar com dados de pose anotados antes de promover candidatos a golpes confirmados.
