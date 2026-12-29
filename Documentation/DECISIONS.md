@@ -32,3 +32,12 @@
 - Funções de bem-estar devem permanecer claramente separadas de diagnóstico, tratamento, reabilitação, prevenção clínica e monitoramento médico. Qualquer função potencialmente SaMD exige análise regulatória prévia.
 - Dados de saúde são sensíveis pela LGPD; aplicar minimização, consentimento e controles adequados, local-first, segurança e direitos do titular.
 - Especificação e limites: `Documentation/STRIKON_LIFE.md`.
+
+
+## Princípio central — bem-estar acima de desempenho
+- O STRIKON é uma plataforma de bem-estar; esporte e treinamento são meios opcionais, não o objetivo superior.
+- A experiência deve apoiar qualidade de vida, hábitos sustentáveis, movimento acessível, alimentação educativa, sono, hidratação, recuperação, mobilidade e bem-estar mental não clínico.
+- Não condicionar valor ou progressão à estética, perda de peso, calorias, competição ou volume de treino.
+- Descanso, pausas e redução de intensidade são comportamentos positivos; nunca punir o usuário por cuidar de si.
+- Segurança, autonomia, acessibilidade, privacidade e conformidade legal prevalecem sobre gamificação e retenção.
+- Escopo e limites profissionais: `Documentation/STRIKON_LIFE.md`.
