@@ -6,9 +6,9 @@
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
 - Branch de trabalho: main.
-- Último commit confirmado: 842bbf95955d8ded6a8fc33204df91861eef6232 (branch main).
-- Fase atual: integração MediaPipe codificada; compilação e validação no Unity/aparelho pendentes.
-- Situação: mapper de 33 pontos, adapter, runner concreto condicionado ao plugin e installer publicados. Inferência real ainda não foi compilada nem executada; não há APK validado.
+- Último commit confirmado: d4966058be3af785145cf6d1e61c4326fcf763d8 (branch main).
+- Fase atual: primeira cena e UI mobile preparadas; integração MediaPipe codificada; compilação e validação no Unity/aparelho pendentes.
+- Situação: mapper de 33 pontos, adapter, runner concreto condicionado ao plugin, installer, tela de treino e ferramenta Editor de criação da cena publicados. Inferência real ainda não foi compilada nem executada; não há APK validado.
 
 ## Objetivo e decisões fixas
 - Aplicativo Android e iOS; foco atual exclusivamente mobile.
@@ -29,14 +29,16 @@
 - [x] Auditoria parcial do núcleo e dos documentos pelo assistente GitHub em 2026-12-29.
 - [ ] Auditoria local completa do projeto e Git status pelo Claude Code.
 - [ ] Projeto Unity completo e reproduzível.
-- [ ] App mobile funcional, câmera e calibração.
-- [x] Detector temporal experimental adicionado ao núcleo (ainda sem pose real).
-- [ ] Inferência real de pose integrada.
+- [x] Primeira tela mobile (preview, timer, estado, seleção de base e controles de sessão) e ferramenta Editor para gerar cena.
+- [x] Preferência por câmera frontal e transformação de orientação/espelhamento na apresentação.
+- [x] Runner MediaPipe atualizado para usar ImageTransformationOptions.Build oficial com orientação da câmera.
+- [x] Detector temporal experimental adicionado ao núcleo (ainda sem pose real validada).
+- [ ] Inferência real de pose compilada e executada em aparelho.
 - [ ] Análise temporal de golpes, treino e avaliação.
 - [ ] Histórico local, testes e builds móveis.
 
 ## Último ponto seguro de retomada
-Começar lendo CLAUDE.md, README.md, Documentation/IMPLEMENTATION_MASTERPLAN.md, Documentation/CLAUDE_CODE_EXECUTION_PROMPT.md e este arquivo. Em seguida, inspecionar git status, branch, últimos commits, estrutura completa do repositório e ambiente instalado. Não presumir que o último trabalho foi concluído apenas porque existe código ou documentação.
+Começar lendo CLAUDE.md, README.md, Documentation/IMPLEMENTATION_MASTERPLAN.md, Documentation/CLAUDE_CODE_EXECUTION_PROMPT.md, Documentation/MEDIAPIPE_INTEGRATION.md, Documentation/MOBILE_SCENE_SETUP.md e este arquivo. Em seguida, inspecionar git status, branch, últimos commits, estrutura completa do repositório e ambiente instalado. Não presumir que o último trabalho foi concluído apenas porque existe código ou documentação.
 
 ## Próxima ação exata
 1. Importar o release MediaPipeUnityPlugin v0.16.3 completo em projeto Unity 2022.3+.
@@ -117,3 +119,20 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Testes: todos NOT RUN; não existe Unity Editor/compilador disponível nesta sessão.
 - Limites conhecidos do runner atual: CPU síncrono pode afetar FPS/temperatura; 15 FPS é valor inicial e não benchmark; rotação de câmera e espelhamento do sensor ainda precisam validação física. Modelo e pacote binário não estão no repositório. iOS e Android ainda não compilados.
 - Próxima ação exata: importar o pacote v0.16.3 completo em um projeto Unity 2022.3+, ativar `STRIKON_MEDIAPIPE_PLUGIN`, atribuir o modelo Lite no Inspector, compilar a assembly, executar o sample oficial e o runner STRIKON em Android; corrigir erros reais antes de avançar para overlay e calibração.
+
+
+## Continuação — primeira cena mobile e correção de transformação da câmera
+- Estado: IN PROGRESS; código e ferramentas publicados, Unity ainda não executado.
+- Criado `Assets/STRIKON/Runtime/STRIKONMobileUI.cs`: interface uGUI com preview, estado, timer, contagem de movimentos candidatos, seleção explícita ortodoxa/southpaw, alternância de base e iniciar/encerrar sessão.
+- Criado `Assets/STRIKON/Editor/STRIKONSceneSetupWindow.cs`: menu Unity **STRIKON → Setup Training Scene**, cria `Assets/Scenes/STRIKONTraining.unity`, adiciona câmera/sessão/UI, adiciona runner e installer MediaPipe quando a assembly condicionada está carregada, atribui o modelo selecionado e inclui a cena nos Build Settings.
+- Criado `Documentation/MOBILE_SCENE_SETUP.md` com instruções e limites.
+- Corrigida uma lacuna na interface: agora o usuário consegue selecionar a base inicial; alternar só fica disponível após uma base ser selecionada.
+- Corrigido status inicial da UI: controlador mantém `CurrentStatus`; a interface mostra o estado inicial mesmo que o evento tenha ocorrido antes de sua inscrição. Removido evento de UI por frame; timer atualiza localmente.
+- `CameraPreviewController` agora prefere a câmera frontal e usa o primeiro dispositivo como fallback.
+- `STRIKONMobileUI` aplica rotação e espelhamento somente ao preview; não altera identidade anatômica.
+- Pesquisa no tutorial oficial v0.16.3 revelou que flip/rotação precisam ser calculados com `ImageTransformationOptions.Build`, não apenas flip vertical. Runner agora recebe o indicador de câmera frontal, usa esse helper, aplica flips na textura e rotação em `ImageProcessingOptions`. Interface `IManagedPoseSource` e `IMediaPipePoseRunner` atualizadas para transportar esse metadado.
+- O pacote Android prebuilt consultado tem binários ARM64; não prometer suporte a Android somente 32-bit (armeabi-v7a). Requisito anotado no guia e QA.
+- Commits recentes: UI `78e3a983ea1c395e5e3c439a92e076abc4d53fc0`; ferramenta de cena `6866047f3f00b3fd20966585fa6bc4583b2c8990`; guia de cena `1b30d122dc3898398dcadd27e157b62933f6865e`; seleção de base `46c32e739f1c78e70aae6cd66e8afd5c17fdb1e6`; câmera frontal `9b79ab7a8470e39d7228c5f03a4618d7d2e7f1f1`; preview orientation `39298cd7cb8cbe00c7aa5f1e325d02edd7a80b15`; interface do provedor `258e6e4833c433c632b0da1fd406442577d2a462`; controlador `3bb85328d7eee36db065cfbd94a818c0a6bf04b6`; runner `1754686d73528aad4ef3a45366608b335dcec74b`; contrato atualizado `d57382e2c96870b220a89403e6aa56ffe54b08d6`; status inicial `6264faf80648591888d8213be56841168e7d1f31` e UI `d67c0dfca28f8daf314fc6370df1319aa0e85823`; docs atualizados `ec3257f04af9bb684d6c243f670d595272607804`, `84cad0c68fabb32784ad6e7fbef765f140709df1`, `edd2c9bd8b9f44763cb8727d871ea62d05633522`, `d4966058be3af785145cf6d1e61c4326fcf763d8`.
+- Verificação estática remota: revisada assinatura de `IManagedPoseSource.Start`, `IMediaPipePoseRunner.Start`, `MediaPipePoseSource`, `TrainingSessionController` e runner; contrato de orientação propagado.
+- Testes, compilação e builds: NOT RUN. Sem Unity Editor e sem aparelho Android/iOS disponíveis nesta sessão.
+- Próxima ação: abrir projeto no Unity 2022.3+, importar pacote completo v0.16.3, definir `STRIKON_MEDIAPIPE_PLUGIN`, gerar cena via menu, selecionar modelo Lite, compilar e executar sample oficial e cena STRIKON; registrar logs e corrigir qualquer erro real.
