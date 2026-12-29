@@ -19,6 +19,10 @@ namespace STRIKON
         private Button startButton;
         private Button stopButton;
         private Button stanceButton;
+        private AspectRatioFitter previewAspect;
+        private int appliedRotation = -1;
+        private bool appliedVerticalMirror;
+        private bool appliedFrontFacing;
 
         private void Awake()
         {
@@ -45,7 +49,35 @@ namespace STRIKON
         private void Update()
         {
             if (cameraView != null && cameraController != null && cameraController.Texture != null)
-                cameraView.texture = cameraController.Texture;
+            {
+                WebCamTexture texture = cameraController.Texture;
+                cameraView.texture = texture;
+
+                int rotation = texture.videoRotationAngle;
+                bool verticalMirror = texture.videoVerticallyMirrored;
+                bool frontFacing = cameraController.IsFrontFacing;
+                if (rotation != appliedRotation || verticalMirror != appliedVerticalMirror ||
+                    frontFacing != appliedFrontFacing)
+                {
+                    appliedRotation = rotation;
+                    appliedVerticalMirror = verticalMirror;
+                    appliedFrontFacing = frontFacing;
+                    cameraView.rectTransform.localEulerAngles = new Vector3(0f, 0f, -rotation);
+                    cameraView.uvRect = new Rect(
+                        frontFacing ? 1f : 0f,
+                        verticalMirror ? 1f : 0f,
+                        frontFacing ? -1f : 1f,
+                        verticalMirror ? -1f : 1f);
+                }
+
+                if (previewAspect != null && texture.width > 16)
+                {
+                    bool quarterTurn = rotation == 90 || rotation == 270;
+                    previewAspect.aspectRatio = quarterTurn
+                        ? (float)texture.height / texture.width
+                        : (float)texture.width / texture.height;
+                }
+            }
 
             if (timerText != null && session != null)
                 timerText.text = FormatTime(session.ElapsedSeconds);
@@ -66,6 +98,9 @@ namespace STRIKON
             cameraView = CreateRawImage(canvasObject.transform, "Camera Preview",
                 new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0f, 0f), new Vector2(1f, 1f));
             cameraView.color = new Color(1f, 1f, 1f, 1f);
+            previewAspect = cameraView.gameObject.AddComponent<AspectRatioFitter>();
+            previewAspect.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            previewAspect.aspectRatio = 16f / 9f;
 
             var panel = CreatePanel(canvasObject.transform, "Training HUD",
                 new Vector2(0.04f, 0.03f), new Vector2(0.96f, 0.34f));
