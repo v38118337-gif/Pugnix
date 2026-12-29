@@ -28,6 +28,7 @@ namespace STRIKON
         public event Action SessionChanged;
         public event Action<string> StatusChanged;
         public event Action<HandSide> JabHandDetected;
+        public event Action<PoseFrame> PoseFrameReceived;
 
         public void Initialize(CameraPreviewController camera, IPoseSource source = null)
         {
@@ -222,7 +223,10 @@ namespace STRIKON
 
         public void SubmitPoseFrame(PoseFrame frame)
         {
-            if (active && HasConfiguredStance && frame != null && punchDetector != null)
+            if (!active) return;
+
+            PoseFrameReceived?.Invoke(frame);
+            if (HasConfiguredStance && frame != null && punchDetector != null)
                 punchDetector.Process(frame);
         }
 
