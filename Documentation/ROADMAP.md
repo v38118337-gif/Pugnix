@@ -5,30 +5,36 @@ O plano detalhado e os critérios de saída estão em [IMPLEMENTATION_MASTERPLAN
 ## MVP 0 — fundação existente
 - [x] Repositório e documentação inicial
 - [x] Contrato independente de landmarks
-- [x] Detector heurístico experimental de jab
+- [x] Detector temporal experimental
 - [x] Controlador de sessão e preview de câmera
-- [x] Testes unitários básicos\n- [x] Detector temporal experimental com filtros de confiança, timestamps, gap e cooldown\n- [ ] Executar novos testes do detector no Unity Editor
-- [ ] Executar testes no Unity Editor
+- [x] Mapper de 33 landmarks MediaPipe
+- [x] Fronteira `IPoseSource` / `IMediaPipePoseRunner`
+- [ ] Executar testes de detector e mapper no Unity Editor
 - [ ] Consolidar projeto Unity completo e reproduzível
 
 ## MVP 1 — aplicativo e câmera
-- [ ] Estrutura completa do projeto Unity e cenas funcionais\n- [ ] Interface de treino com feedback não obstrutivo
+- [ ] Estrutura completa do projeto Unity e cenas funcionais
+- [ ] Interface de treino com feedback não obstrutivo
 - [ ] Navegação mobile, onboarding e perfil local
 - [ ] Permissões, preview, orientação e ciclo de vida da câmera
 - [ ] Calibração frontal e lateral guiada
 - [ ] Overlay corporal e estados de enquadramento
 
 ## MVP 2 — visão computacional
-- [ ] Escolher runtime de pose com licença e suporte mobile verificados
+- [x] Selecionar MediaPipeUnityPlugin v0.16.3 como candidato técnico para avaliação
+- [x] Documentar requisitos de binários, modelo e plataformas
+- [ ] Importar pacote de release e verificar licenças/artefatos
+- [ ] Executar sample oficial Pose Landmarker
+- [ ] Implementar runner concreto contra a API do pacote importado
 - [ ] Integrar inferência real no dispositivo
-- [ ] Landmarks de corpo inteiro, timestamps e confiança
-- [ ] Normalização de coordenadas e espelhamento
+- [x] Mapeamento dos 33 landmarks e confiança para contrato interno
+- [ ] Normalização validada de coordenadas, rotação e espelhamento
 - [ ] Testes de oclusão, baixa confiança e frames perdidos
 - [ ] Relatório de precisão/recall com vídeos anotados
 
 ## MVP 3 — análise e treinamento
 - [ ] Suporte ortodoxa, southpaw e switch validado
-- [ ] Detecção temporal de jab por mão anatômica
+- [ ] Detecção temporal de jab por mão anatômica validada
 - [ ] Separar movimento detectado de técnica validada
 - [ ] Máquina de estados, cooldown e um cue por vez
 - [ ] Feedback não obstrutivo
@@ -44,4 +50,5 @@ O plano detalhado e os critérios de saída estão em [IMPLEMENTATION_MASTERPLAN
 - [ ] Privacidade, acessibilidade e checklist de distribuição
 
 ## Fora do MVP atual
+
 Kinect, luvas inteligentes, roupas com sensores, saco inteligente, sensores distribuídos, cloud, contas e upload de vídeo. Essas possibilidades devem permanecer como extensões futuras.
