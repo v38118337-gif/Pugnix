@@ -198,3 +198,4 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 
 - Teste adicional escrito para a ordem Cross-Jab (reverse combo); a suíte de pipeline cobre agora Jab-Cross, Cross-Jab, os dois mapas anatômicos e janela temporal. Ainda NOT RUN no Unity.
 - Documento de escopo criado em Documentation/PUNCH_RECOGNITION.md para registrar parâmetros, limitações e critérios de validação. Commit anterior: c951be4ba0280d902568707c7baa1cfce47f6512.
+- Commit mais recente de documentação e regressão: df2a8dbd951042d5d9e76515b84700cfeb6d7906. Inclui caso Cross-Jab reverso, documentação de escopo/limites e matriz QA atualizada.
