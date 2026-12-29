@@ -59,7 +59,7 @@ A confiança do ponto é o menor valor disponível entre visibility e presence. 
 ## Limitações ainda não validadas
 
 - O runner usa leitura CPU da textura e inferência síncrona; pode causar queda de FPS ou aquecimento. O limite padrão de 15 inferências/s é apenas um controle inicial, não um benchmark.
-- A orientação da câmera, rotação do dispositivo e eventual espelhamento do sensor ainda precisam ser calibrados e validados em aparelho. O runner aplica a inversão vertical descrita no tutorial do plugin; não faz rotação automática nem espelhamento horizontal.
+- O runner agora usa o helper oficial `ImageTransformationOptions.Build` do plugin com a orientação e o espelhamento vertical reportados pela câmera e com o indicador de câmera frontal. Aplica flips na textura e rotação em `ImageProcessingOptions`, seguindo o tutorial oficial. Ainda precisa validação física em Android/iOS; não considerar a transformação calibrada até comparar landmarks com o preview.
 - O modelo deve estar atribuído no Inspector. O arquivo do modelo não foi copiado para o repositório.
 - O projeto atual ainda não contém o pacote prebuilt, o modelo nem os binários nativos.
 - Não há confirmação de compilação Unity ou execução em aparelho nesta sessão.
@@ -71,6 +71,7 @@ Frames são processados localmente em memória. Não persistir nem enviar vídeo
 ## Validação pendente
 
 - EditMode tests do mapper: escritos, NOT RUN.
+- Preview: seleciona câmera frontal quando disponível e aplica rotação/espelhamento apenas à apresentação; teste de alinhamento com landmarks ainda NOT RUN.
 - Compilação da assembly `STRIKON.MediaPipe`: BLOCKED até importar o pacote e definir o símbolo.
 - Sample Pose Landmarker oficial: NOT RUN.
 - Android build e teste em aparelho: NOT RUN.
