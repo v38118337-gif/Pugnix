@@ -83,3 +83,10 @@ Frames são processados localmente em memória. Não persistir nem enviar vídeo
 - `Stop` em sessão ativa emite resultado nulo antes de liberar o landmarker/textura, permitindo invalidar o último frame no consumidor.
 - Commit: `8306ab0fbedc7c59bef169f858bc737a01d1c453`.
 - Ainda não validado por compilação Unity, EditMode ou dispositivo; a integração depende da importação do MediaPipeUnityPlugin v0.16.3 e do modelo Pose Landmarker.
+
+
+## Escopo funcional atual — 29/12/2026
+- O `TrainingSessionController` ainda conecta apenas a mão líder ao `PunchMotionDetector`; o resultado atual é um candidato de jab.
+- O detector aceita ambas as mãos, mas a mão traseira/cross e combinações ainda não foram conectadas ao fluxo de sessão.
+- Orthodox/Southpaw são selecionados e alternados manualmente; não há detecção automática de stance.
+- O próximo marco de reconhecimento deve adicionar lead/rear independentes e um rastreador de combinações, mantendo a saída como candidato até validação com dados reais.

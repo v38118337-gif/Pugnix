@@ -179,3 +179,11 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - `MediaPipePoseRunner.Stop`: quando uma sessão estava ativa, emite `PoseResultReceived(timestamp, null)` antes de liberar os recursos; isso permite que a camada de pose invalide o frame anterior em vez de manter dados obsoletos.
 - Commit: `8306ab0fbedc7c59bef169f858bc737a01d1c453`.
 - Validação: inspeção do diff e da sequência de estados. Testes EditMode, compilação da assembly MediaPipe e teste físico continuam NOT RUN porque o pacote prebuilt/modelo não estão no repositório e não há Unity runner nesta sessão.
+
+
+## Lacunas funcionais confirmadas — auditoria 29/12/2026
+- `TrainingSessionController` instancia atualmente apenas o detector da mão líder; o contador/evento exposto é de candidatos a jab.
+- `PunchMotionDetector` é genérico e aceita mão esquerda/direita, mas o detector da mão traseira ainda não está conectado à sessão; cross e sequências de combinações ainda não estão implementados.
+- `SwitchStance()` alterna manualmente Orthodox ↔ Southpaw; não existe classificação automática de base nem um modo `Switch` autônomo.
+- Os eventos representam candidatos geométricos de extensão/retorno do cotovelo, não validação de técnica, potência, velocidade do punho ou impacto.
+- Próxima implementação segura: dois detectores independentes (lead/rear), classificação de candidatos jab/cross pela base ativa, rastreador temporal de combinações e testes EditMode. Só avançar após Unity/MediaPipe compilarem e os testes serem executados.
