@@ -5,7 +5,12 @@ Marque PASS somente após executar e registrar ambiente, versão e evidência. U
 | Área | Cenário | Critério | Estado |
 |---|---|---|---|
 | Projeto | Abrir Unity limpo | Sem pacotes/scripts/cenas ausentes | NOT RUN |
-| Android | Build ARM64 | APK/AAB compila | NOT RUN |
+| Cena | STRIKON → Setup Training Scene | Cena salva e adicionada ao Build Settings | NOT RUN |
+| UI | Base | Ortodoxa/southpaw selecionáveis; alternância explícita | NOT RUN |
+| UI | Sessão | Start/stop, timer e status atualizam | NOT RUN |
+| UI | Preview | Textura da câmera exibida sem bloquear controles | NOT RUN |
+| Android | Build ARM64 | APK/AAB compila; MediaPipe release atual requer ARM64 | NOT RUN |
+| Android | 32-bit ARM | Não prometer suporte armeabi-v7a com pacote prebuilt atual | BLOCKED |
 | iOS | Gerar Xcode | Exportação e build documentados | NOT RUN |
 | Câmera | Permissão concedida | Preview inicia/encerra | NOT RUN |
 | Câmera | Permissão negada | Explica e oferece retry | NOT RUN |
