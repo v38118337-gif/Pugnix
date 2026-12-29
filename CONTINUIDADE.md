@@ -201,3 +201,15 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Commit mais recente de documentação e regressão: df2a8dbd951042d5d9e76515b84700cfeb6d7906. Inclui caso Cross-Jab reverso, documentação de escopo/limites e matriz QA atualizada.
 
 - HUD atualizado para exibir contadores separados Jab/Cross/combinações e status tipado de candidatos/combinações; validação visual e funcional em aparelho permanece NOT RUN. Commit: 80bcc09a07e748cc39bea89a2d817f83dd711578.
+
+
+## Sessão adicional — 2026-12-29 — Onboarding adaptativo e jornada personalizada
+- Estado: DOCUMENTAÇÃO DE PRODUTO/ARQUITETURA ATUALIZADA; implementação de código e UI ainda pendente.
+- Pedido confirmado pelo usuário: as perguntas iniciais devem moldar as decisões e toda a experiência do STRIKON.
+- Decisões formalizadas: questionário adaptativo e condicional; perfil revisável; objetivos priorizados; adaptações e segurança; coach por voz com personalidade adaptativa; avatar RPG e referência física aspiracional em camadas separadas; discursos personalizados de início e encerramento; avaliação e treino bodyweight-first.
+- Criado `Documentation/ONBOARDING_AND_PERSONALIZATION.md` com domínios de perguntas, regras de derivação, arquitetura lógica, privacidade, limites de medição e critérios de aceitação. Commit: `96c458a8236f9c3e01dc81d74f5c3835face24ec`.
+- Atualizado `Documentation/ARCHITECTURE.md` para ligar onboarding, perfil, avaliação, coach, visuais, plano e RPG. Commit: `d69ab29d2978270a23e9d9431a5203d330ad5b28`.
+- Atualizado `Documentation/DECISIONS.md` com as decisões aprovadas. Commit: `0c4b3d6ced540950d68676d7fa7fda9124d3279a`.
+- Atualizado `README.md` com as regras e link para a especificação. Commit: `d8609eb809fa223c51ae2e8235c77981ce33d0fa`.
+- Testes: nenhuma execução Unity nesta etapa; alterações são documentação. Unity EditMode/PlayMode, builds Android/iOS e testes em aparelho continuam NOT RUN conforme estado anterior.
+- Próxima ação exata: implementar os modelos de domínio versionados (`AthleteProfile`, `GoalProfile`, `SafetyAdaptationProfile`, `CoachPersonaProfile`, `AthleteVisualProfile`) e o `OnboardingOrchestrator`; adicionar testes para lógica condicional e derivação do plano antes de construir as telas.
