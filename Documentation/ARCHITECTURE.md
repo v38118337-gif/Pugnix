@@ -63,3 +63,16 @@ O perfil visual mantém dois elementos separados: avatar humanoide RPG evolutivo
 A personalidade do coach é adaptativa, mas parte das preferências declaradas no onboarding. Frequência de falas, tom e nível de exigência devem respeitar o contexto e as regras de segurança. O ritual de início usa objetivos e experiência declarados; o encerramento pergunta como o atleta se sente e resume apenas dados válidos da sessão e do histórico. Sem dados confiáveis, declara insuficiência em vez de inventar progresso.
 
 O onboarding também gera uma avaliação bodyweight-first: sem máquinas, pesos ou acessórios obrigatórios. Testes são selecionados conforme experiência, disponibilidade e adaptações declaradas. A câmera não pode ser usada para inferir massa muscular, gordura corporal, força máxima, VO2 ou diagnóstico.
+
+
+## STRIKON LIFE — saúde esportiva e saúde integral
+
+O STRIKON LIFE amplia o produto em duas frentes, com implantação gradual: saúde esportiva primeiro e saúde integral em seguida. A decisão de escopo, limites profissionais, privacidade e critérios de lançamento está em `Documentation/STRIKON_LIFE.md`.
+
+Módulos iniciais de bem-estar: `LifeProfile`, `NutritionJournal`, `FoodEducationLibrary`, `RecipeCatalog`, `HydrationJournal`, `SleepJournal`, `RecoveryProfile` e `HealthDataConsentManager`. Eles registram dados declarados, apresentam educação geral e tendências descritivas; não fazem diagnóstico nem prescrição clínica.
+
+Planos alimentares individualizados, dietoterapia e suplementação individualizada ficam fora do MVP e dependem de nutricionista habilitado. A integração profissional será fase posterior. O fato de a integração comercial ser posterior não dispensa revisão qualificada dos conteúdos e programas de exercício antes do lançamento.
+
+O Recovery Lock é um mecanismo esportivo de gestão de carga e descanso, não uma avaliação médica de aptidão ou recuperação clínica. Não usar relatos de dor para diagnosticar ou prescrever exercícios terapêuticos. Funções com finalidade médica exigem análise regulatória específica antes de serem oferecidas.
+
+Dados de saúde são sensíveis: local-first, minimização, consentimento específico quando aplicável, criptografia, transparência, exportação e exclusão. A IA pode organizar e explicar conteúdo revisado, mas não se apresenta como profissional de saúde. Consulte `Documentation/STRIKON_LIFE.md`.
