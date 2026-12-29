@@ -158,6 +158,7 @@ namespace STRIKON.MediaPipe
                 yield return null;
             }
 
+            PoseResultReceived?.Invoke(clock != null ? clock.ElapsedMilliseconds : 0d, null);
             running = false;
             processingRoutine = null;
             ReleaseResources();
