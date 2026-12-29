@@ -148,7 +148,8 @@ namespace STRIKON
 
             elapsedSeconds = 0f;
             jabCandidates = 0;
-            punchDetector.Reset();
+            if (punchDetector != null)
+                punchDetector.Reset();
             active = true;
             startupRoutine = null;
 
