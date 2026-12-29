@@ -226,3 +226,12 @@ Registrar cada decisão técnica relevante, motivo e impacto. Para cada bloqueio
 - Integração de profissionais no app permanece futura; conteúdos e programas de exercício ainda precisam de revisão qualificada antes do lançamento público.
 - Testes/builds Unity: sem alteração nesta sessão; estados permanecem NOT RUN conforme evidências anteriores.
 - Próxima ação: implementar modelos de domínio de bem-estar e consentimento, separados do núcleo de treino; depois revisar a matriz de QA e os fluxos de onboarding. Antes de publicar, obter revisão jurídica/regulatória e validação profissional do escopo e conteúdos.
+
+
+## Atualização de direção — 2026-12-29 — bem-estar como prioridade central
+- Nova orientação do produto: o foco primário do STRIKON é o bem-estar da pessoa, mais do que performance, estética, competição ou treino. Boxe e treinamento são módulos opcionais dentro de uma plataforma mais ampla de bem-estar.
+- O STRIKON deve oferecer tudo que for possível dentro das regras: hábitos sustentáveis, movimento acessível, mobilidade, equilíbrio, coordenação, alimentação educativa, diário alimentar, receitas gerais, hidratação, sono, recuperação, bem-estar mental não clínico e acompanhamento descritivo.
+- A experiência deve servir também a quem não quer lutar, ganhar massa ou mudar a aparência física.
+- Gamificação nunca recompensa excesso, privação de sono, desidratação, restrição alimentar, ignorar dor ou treinar além do planejado. Descanso e pausas são resultados saudáveis, não falhas.
+- Atualizada a filosofia central em README, ARCHITECTURE, DECISIONS e STRIKON_LIFE. Nenhum código funcional ou teste foi alterado nesta etapa.
+- Próxima etapa: refletir essa filosofia no onboarding e nos modelos de domínio, permitindo objetivos primários de bem-estar não esportivo e jornadas sem boxe.
