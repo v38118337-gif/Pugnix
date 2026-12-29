@@ -4,7 +4,7 @@ Aplicativo multiplataforma de treinamento de boxe com análise corporal por câm
 
 ## Estado atual
 
-O núcleo contém contrato de pose, preview de câmera, controle de sessão, detector temporal experimental, mapper dos 33 landmarks MediaPipe, adapter e runner concreto condicionado à importação do plugin. O runner já usa a API Tasks do homuler v0.16.3 em modo VIDEO/CPU e consome uma textura da câmera. **Ainda não foi compilado nem executado**, pois o pacote nativo, o modelo e o ambiente Unity não estão no repositório/sessão. A primeira tela mobile e um utilitário de criação de cena também foram adicionados. O projeto Unity completo, compilação e builds móveis ainda permanecem pendentes.
+O núcleo contém contrato de pose, preview de câmera, controle de sessão, detector temporal experimental, mapper dos 33 landmarks MediaPipe, adapter e runner concreto condicionado à importação do plugin. A primeira UI também exibe o estado de corpo detectado/não detectado. O runner já usa a API Tasks do homuler v0.16.3 em modo VIDEO/CPU e consome uma textura da câmera. **Ainda não foi compilado nem executado**, pois o pacote nativo, o modelo e o ambiente Unity não estão no repositório/sessão. A primeira tela mobile e um utilitário de criação de cena também foram adicionados. O projeto Unity completo, compilação e builds móveis ainda permanecem pendentes.
 
 **Não conte golpes nem atribua notas técnicas sem inferência real validada.** A heurística atual é experimental e não substitui avaliação de treinador.
 
