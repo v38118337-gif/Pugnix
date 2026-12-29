@@ -23,6 +23,7 @@ namespace STRIKON
         public BoxingStance ActiveStance => activeStance;
         public HandSide LastJabHand => lastJabHand;
         public bool HasConfiguredStance => activeStance != BoxingStance.Unconfigured;
+        public string CurrentStatus { get; private set; } = "Selecione sua base de luta antes de iniciar a análise.";
 
         public event Action SessionChanged;
         public event Action<string> StatusChanged;
@@ -47,7 +48,7 @@ namespace STRIKON
                 punchDetector.CandidateDetected += OnPunchCandidate;
             SetPoseSource(source);
 
-            StatusChanged?.Invoke(HasConfiguredStance
+            PublishStatus(HasConfiguredStance
                 ? "Pronto. Base " + activeStance + " selecionada."
                 : "Selecione sua base de luta antes de iniciar a análise.");
         }
@@ -70,7 +71,7 @@ namespace STRIKON
             if (punchDetector != null)
                 punchDetector.CandidateDetected += OnPunchCandidate;
 
-            StatusChanged?.Invoke(HasConfiguredStance
+            PublishStatus(HasConfiguredStance
                 ? "Base ativa: " + activeStance + ". Jab atribuído à mão " +
                   BoxingStanceRules.GetLeadHand(activeStance) + "."
                 : "Base não configurada. A análise de golpes está pausada.");
@@ -81,7 +82,7 @@ namespace STRIKON
         {
             if (!HasConfiguredStance)
             {
-                StatusChanged?.Invoke("Selecione ortodoxa ou southpaw antes de alternar.");
+                PublishStatus("Selecione ortodoxa ou southpaw antes de alternar.");
                 return;
             }
 
@@ -106,7 +107,7 @@ namespace STRIKON
                 poseSource is IManagedPoseSource managed)
             {
                 bool started = TryStartManagedSource(managed);
-                StatusChanged?.Invoke(started
+                PublishStatus(started
                     ? "Câmera e provedor de pose ativos."
                     : "Câmera ativa; o provedor de pose não iniciou.");
             }
@@ -117,7 +118,7 @@ namespace STRIKON
                     : poseSource.IsReady
                         ? "Provedor de pose conectado."
                         : "Provedor de pose conectado; aguardando inicialização.";
-                StatusChanged?.Invoke(state);
+                PublishStatus(state);
             }
         }
 
@@ -125,7 +126,6 @@ namespace STRIKON
         {
             if (!active) return;
             elapsedSeconds += Time.deltaTime;
-            SessionChanged?.Invoke();
         }
 
         public void StartSession()
@@ -135,7 +135,7 @@ namespace STRIKON
 
             if (!HasConfiguredStance)
             {
-                StatusChanged?.Invoke("Selecione sua base (ortodoxa ou southpaw) antes de iniciar.");
+                PublishStatus("Selecione sua base (ortodoxa ou southpaw) antes de iniciar.");
                 return;
             }
 
@@ -145,7 +145,7 @@ namespace STRIKON
         private IEnumerator StartCameraAndSession()
         {
             yield return null;
-            StatusChanged?.Invoke("Solicitando permissão da câmera...");
+            PublishStatus("Solicitando permissão da câmera...");
             yield return cameraController.StartCamera();
 
             if (this == null)
@@ -153,7 +153,7 @@ namespace STRIKON
 
             if (!cameraController.IsRunning)
             {
-                StatusChanged?.Invoke("Câmera indisponível. Verifique a permissão e tente novamente.");
+                PublishStatus("Câmera indisponível. Verifique a permissão e tente novamente.");
                 startupRoutine = null;
                 yield break;
             }
@@ -168,18 +168,24 @@ namespace STRIKON
             if (poseSource is IManagedPoseSource managed)
             {
                 bool started = TryStartManagedSource(managed);
-                StatusChanged?.Invoke(started
+                PublishStatus(started
                     ? "Câmera e provedor de pose ativos."
                     : "Câmera ativa, mas a inferência de pose não iniciou. Nenhum golpe será analisado.");
             }
             else if (poseSource == null)
-                StatusChanged?.Invoke("Câmera ativa. Conecte um provedor de pose para analisar golpes.");
+                PublishStatus("Câmera ativa. Conecte um provedor de pose para analisar golpes.");
             else if (!poseSource.IsReady)
-                StatusChanged?.Invoke("Câmera ativa. Aguardando o provedor de pose.");
+                PublishStatus("Câmera ativa. Aguardando o provedor de pose.");
             else
-                StatusChanged?.Invoke("Câmera e provedor de pose ativos.");
+                PublishStatus("Câmera e provedor de pose ativos.");
 
             SessionChanged?.Invoke();
+        }
+
+        private void PublishStatus(string message)
+        {
+            CurrentStatus = message;
+            StatusChanged?.Invoke(message);
         }
 
         private bool TryStartManagedSource(IManagedPoseSource managed)
@@ -210,7 +216,7 @@ namespace STRIKON
             if (cameraController != null)
                 cameraController.StopCamera();
 
-            StatusChanged?.Invoke("Sessão encerrada.");
+            PublishStatus("Sessão encerrada.");
             SessionChanged?.Invoke();
         }
 
