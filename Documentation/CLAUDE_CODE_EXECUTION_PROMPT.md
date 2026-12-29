@@ -87,3 +87,15 @@ Só encerre quando tudo que o ambiente permitir estiver implementado, integrado,
 Não termine com ideias futuras em vez de software. Entregue o máximo funcional possível, prove o que foi testado e seja transparente sobre o que não pôde ser validado.
 
 ## FIM DO PROMPT
+
+
+### Regra adicional obrigatória — continuidade e recuperação
+O arquivo CONTINUIDADE.md é obrigatório e deve ser tratado como o registro operacional de retomada do projeto.
+
+- Leia CONTINUIDADE.md no início de toda sessão, antes de editar código.
+- Atualize-o antes de tarefas longas/arriscadas, depois de cada etapa significativa, depois de testes/commits e antes de encerrar, pausar, compactar contexto ou quando houver risco de travamento/limite de sessão.
+- Registre branch real, SHA real do último commit, estado do working tree, fase, concluído, em andamento, arquivos alterados, comandos e resultados dos testes, decisões, bloqueios e a próxima ação exata.
+- Use TODO / IN PROGRESS / BLOCKED / DONE. Nunca marque DONE sem evidência nem invente resultados.
+- Se o computador desligar, o agente travar, a sessão expirar ou o contexto for perdido, retome sem perguntar ao usuário: leia CONTINUIDADE.md, confira Git status e commits, reconcilie o estado real dos arquivos e continue pela próxima ação.
+- Faça commits pequenos e frequentes para preservar o trabalho. O arquivo de continuidade não substitui commits e não recupera alterações locais nunca salvas/commitadas após falha de hardware.
+- Antes de parar por qualquer motivo, deixe um checkpoint reproduzível e uma próxima tarefa específica.
