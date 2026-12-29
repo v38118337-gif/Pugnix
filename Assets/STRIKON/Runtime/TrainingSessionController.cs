@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 namespace STRIKON
@@ -6,24 +7,59 @@ namespace STRIKON
     public sealed class TrainingSessionController : MonoBehaviour
     {
         private CameraPreviewController cameraController;
+        private IPoseSource poseSource;
         private JabDetector jabDetector;
+        private Coroutine startupRoutine;
         private float elapsedSeconds;
         private int jabCandidates;
         private bool active;
 
         public bool IsActive => active;
+        public bool IsStarting => startupRoutine != null;
         public float ElapsedSeconds => elapsedSeconds;
         public int JabCandidates => jabCandidates;
 
         public event Action SessionChanged;
         public event Action<string> StatusChanged;
 
-        public void Initialize(CameraPreviewController camera)
+        public void Initialize(CameraPreviewController camera, IPoseSource source = null)
         {
-            cameraController = camera ?? throw new ArgumentNullException(nameof(camera));
+            if (camera == null)
+                throw new ArgumentNullException(nameof(camera));
+
+            if (poseSource != null)
+                poseSource.PoseReceived -= SubmitPoseFrame;
+
+            if (jabDetector != null)
+                jabDetector.JabCandidateDetected -= OnJabCandidate;
+
+            cameraController = camera;
             jabDetector = new JabDetector();
             jabDetector.JabCandidateDetected += OnJabCandidate;
+            SetPoseSource(source);
+
             StatusChanged?.Invoke("Pronto. Inicie uma sessão para solicitar acesso à câmera.");
+        }
+
+        public void SetPoseSource(IPoseSource source)
+        {
+            if (poseSource != null)
+                poseSource.PoseReceived -= SubmitPoseFrame;
+
+            poseSource = source;
+
+            if (poseSource != null)
+                poseSource.PoseReceived += SubmitPoseFrame;
+
+            if (!active)
+            {
+                string state = poseSource == null
+                    ? "Nenhum provedor de pose conectado."
+                    : poseSource.IsReady
+                        ? "Provedor de pose conectado."
+                        : "Provedor de pose conectado; aguardando inicialização.";
+                StatusChanged?.Invoke(state);
+            }
         }
 
         private void Update()
@@ -35,18 +71,24 @@ namespace STRIKON
 
         public void StartSession()
         {
-            if (active || cameraController == null) return;
-            StartCoroutine(StartCameraAndSession());
+            if (active || startupRoutine != null || cameraController == null)
+                return;
+
+            startupRoutine = StartCoroutine(StartCameraAndSession());
         }
 
-        private System.Collections.IEnumerator StartCameraAndSession()
+        private IEnumerator StartCameraAndSession()
         {
             StatusChanged?.Invoke("Solicitando permissão da câmera...");
             yield return cameraController.StartCamera();
 
+            if (this == null)
+                yield break;
+
             if (!cameraController.IsRunning)
             {
                 StatusChanged?.Invoke("Câmera indisponível. Verifique a permissão e tente novamente.");
+                startupRoutine = null;
                 yield break;
             }
 
@@ -54,22 +96,37 @@ namespace STRIKON
             jabCandidates = 0;
             jabDetector.Reset();
             active = true;
-            StatusChanged?.Invoke("Câmera ativa. Conecte um provedor de pose para analisar golpes.");
+            startupRoutine = null;
+
+            if (poseSource == null)
+                StatusChanged?.Invoke("Câmera ativa. Conecte um provedor de pose para analisar golpes.");
+            else if (!poseSource.IsReady)
+                StatusChanged?.Invoke("Câmera ativa. Aguardando o provedor de pose.");
+            else
+                StatusChanged?.Invoke("Câmera e provedor de pose ativos.");
+
             SessionChanged?.Invoke();
         }
 
         public void StopSession()
         {
+            if (startupRoutine != null)
+            {
+                StopCoroutine(startupRoutine);
+                startupRoutine = null;
+            }
+
             active = false;
-            if (cameraController != null) cameraController.StopCamera();
+            if (cameraController != null)
+                cameraController.StopCamera();
+
             StatusChanged?.Invoke("Sessão encerrada.");
             SessionChanged?.Invoke();
         }
 
-        /// <summary>Called by a future IPoseSource adapter. No pose source is bundled yet.</summary>
         public void SubmitPoseFrame(PoseFrame frame)
         {
-            if (active && frame != null)
+            if (active && frame != null && jabDetector != null)
                 jabDetector.Process(frame);
         }
 
@@ -82,8 +139,12 @@ namespace STRIKON
 
         private void OnDestroy()
         {
+            if (poseSource != null)
+                poseSource.PoseReceived -= SubmitPoseFrame;
+
             if (jabDetector != null)
                 jabDetector.JabCandidateDetected -= OnJabCandidate;
+
             StopSession();
         }
     }
