@@ -5,10 +5,10 @@
 ## Estado atual
 - Projeto: STRIKON Mobile (nome provisório).
 - Repositório: https://github.com/v38118337-gif/Pugnix
-- Branch de trabalho: confirmar com Git.
-- Último commit confirmado: e6ae73580d4260b2097e7fdbfdc96c8ef1ce91b5 (branch main; checkpoint anterior).
-- Fase atual: evolução do núcleo de análise; integração real de pose e app Unity completo ainda pendentes.
-- Situação: fundação de câmera/sessão e detector temporal experimental publicados; ainda não há aplicativo instalável nem inferência real de pose.
+- Branch de trabalho: main.
+- Último commit confirmado: 842bbf95955d8ded6a8fc33204df91861eef6232 (branch main).
+- Fase atual: integração MediaPipe codificada; compilação e validação no Unity/aparelho pendentes.
+- Situação: mapper de 33 pontos, adapter, runner concreto condicionado ao plugin e installer publicados. Inferência real ainda não foi compilada nem executada; não há APK validado.
 
 ## Objetivo e decisões fixas
 - Aplicativo Android e iOS; foco atual exclusivamente mobile.
@@ -39,12 +39,12 @@
 Começar lendo CLAUDE.md, README.md, Documentation/IMPLEMENTATION_MASTERPLAN.md, Documentation/CLAUDE_CODE_EXECUTION_PROMPT.md e este arquivo. Em seguida, inspecionar git status, branch, últimos commits, estrutura completa do repositório e ambiente instalado. Não presumir que o último trabalho foi concluído apenas porque existe código ou documentação.
 
 ## Próxima ação exata
-1. Auditar todos os arquivos e verificar alterações locais não commitadas.
-2. Verificar Unity Hub/Editor, versão instalada, Android SDK/NDK e disponibilidade de macOS/Xcode para iOS.
-3. Comparar o estado real do repositório com a definição de pronto.
-4. Criar checklist com status TODO / IN PROGRESS / BLOCKED / DONE.
-5. Executar a primeira tarefa possível; não parar no planejamento.
-6. Atualizar este arquivo com evidências e próxima ação.
+1. Importar o release MediaPipeUnityPlugin v0.16.3 completo em projeto Unity 2022.3+.
+2. Adicionar STRIKON_MEDIAPIPE_PLUGIN em Scripting Define Symbols.
+3. Atribuir o modelo Pose Landmarker Lite no Inspector e configurar runner/installer na cena.
+4. Compilar; corrigir erros de API/assemblies e rodar EditMode tests.
+5. Executar sample oficial e runner STRIKON em Android ARM64; medir FPS, latência e temperatura.
+6. Atualizar este arquivo com logs, evidências, SHA e próximo passo.
 
 ## Registro de sessões
 | Data | Agente/ambiente | Trabalho concluído | Testes e resultado | Commit | Próxima ação |
